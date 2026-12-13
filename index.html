@@ -1,138 +1,1041 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CapySafe — Smart Offline Photo Cleaner &amp; Private Vault</title>
-  <meta name="description" content="100% offline iPhone photo cleaner, 4K video compressor, screenshot organizer &amp; Face ID private vault. Free on the App Store." />
+  <title>CapySafe — Offline Face ID Private Photo Vault &amp; Organizer for iPhone</title>
+  <meta name="description" content="CapySafe is a 100% offline Face ID private photo vault for iPhone with zero cloud servers—plus smart photo organization for IDs, receipts, and months, and an offline 4K HEVC video shrinker." />
   <meta name="apple-itunes-app" content="app-id=6844275480" />
-  <meta property="og:title" content="CapySafe — Clean &amp; Photo Vault for iPhone" />
-  <meta property="og:description" content="Shrink 4K videos, clear duplicate photos &amp; old screenshots, and lock private memories behind Face ID—100% offline." />
+  <meta property="og:title" content="CapySafe — Offline Face ID Private Photo Vault for iPhone" />
+  <meta property="og:description" content="Keep private photos strictly on your iPhone behind Face ID (0% cloud). Includes smart photo organization and offline 4K video shrinking." />
   <meta property="og:image" content="https://capysafe-app.github.io/icon.png" />
   <meta property="og:url" content="https://capysafe-app.github.io/" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="./icon.png" />
   <link rel="apple-touch-icon" href="./icon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
-      --bg: #090A0D;
-      --card: rgba(25, 26, 36, 0.82);
-      --border: rgba(255, 255, 255, 0.12);
-      --text: #FFFFFF;
-      --muted: #9CA3AF;
-      --coral: #F43F5E;
-      --violet: #A855F7;
-      --emerald: #34D399;
-      --cyan: #38BDF8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 15% 12%, rgba(244, 63, 94, 0.16), transparent 42%),
-        radial-gradient(circle at 85% 32%, rgba(168, 85, 247, 0.16), transparent 45%),
-        radial-gradient(circle at 50% 92%, rgba(52, 211, 153, 0.10), transparent 40%),
-        var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+      background-color: #FFFFFF;
+      color: #0D0D0F;
     }
-    .container { max-width: 780px; margin: 0 auto; padding: 40px 20px 72px; }
-    nav {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 18px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      margin-bottom: 48px;
+    .brand-text-gradient {
+      background: linear-gradient(90deg, #F43F5E 0%, #A855F7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em; text-decoration: none; color: #fff; display: flex; align-items: center; gap: 10px; }
-    .brand-icon {
-      width: 30px; height: 30px; border-radius: 9px;
-      background: linear-gradient(135deg, var(--coral), var(--violet));
-      display: inline-flex; align-items: center; justify-content: center; font-size: 15px;
+    .brand-bg-gradient {
+      background: linear-gradient(90deg, #F43F5E 0%, #A855F7 100%);
     }
-    .nav-links { display: flex; gap: 18px; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 600; transition: color 0.15s; }
-    .nav-links a:hover { color: #fff; }
-    .hero {
-      text-align: center; padding: 44px 24px; border-radius: 28px;
-      background: var(--card); border: 1px solid var(--border);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
-      margin-bottom: 24px;
+    .brand-gradient-border {
+      position: relative;
+      background: #FFFFFF;
+      z-index: 1;
     }
-    .pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 6px 14px; border-radius: 999px;
-      background: rgba(52, 211, 153, 0.14); color: var(--emerald);
-      border: 1px solid rgba(52, 211, 153, 0.32);
-      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.03em; margin-bottom: 18px;
+    .brand-gradient-border::before {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(90deg, #10B981, #0EA5E9, #A855F7);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      z-index: -1;
     }
-    h1 { font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; }
-    .subtitle { color: var(--muted); font-size: 1.05rem; max-width: 560px; margin: 0 auto 28px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 13px 24px; border-radius: 999px; text-decoration: none;
-      font-weight: 650; font-size: 0.95rem; transition: transform 0.15s, opacity 0.15s;
+    .capy-pastel-shell {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(14, 165, 233, 0.14) 50%, rgba(168, 85, 247, 0.14) 100%);
     }
-    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
-    .btn-primary { background: linear-gradient(90deg, var(--coral), var(--violet)); color: #fff; box-shadow: 0 10px 24px rgba(244, 63, 94, 0.30); }
-    .btn-glass { background: rgba(255,255,255,0.07); color: #fff; border: 1px solid var(--border); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 18px; }
-    .card {
-      padding: 22px; border-radius: 22px; background: var(--card); border: 1px solid var(--border);
+    .float-card {
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12), 0 3px 10px rgba(15, 23, 42, 0.06);
     }
-    .card h3 { font-size: 1.02rem; margin-bottom: 6px; }
-    .card p { color: var(--muted); font-size: 0.9rem; }
-    footer { text-align: center; color: #6B7280; font-size: 0.85rem; margin-top: 44px; }
-    footer a { color: var(--muted); text-decoration: none; margin: 0 8px; }
+    .phone-shadow {
+      box-shadow: 0 30px 75px rgba(15, 23, 42, 0.22), 0 8px 22px rgba(15, 23, 42, 0.10);
+    }
+    .dotted-backdrop {
+      background-image: radial-gradient(rgba(14, 165, 233, 0.16) 1.3px, transparent 1.3px);
+      background-size: 18px 18px;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-8px) rotate(-1.5deg); }
+    }
+    @keyframes floatSlowRight {
+      0%, 100% { transform: translateY(0px) rotate(3deg); }
+      50% { transform: translateY(-9px) rotate(1.5deg); }
+    }
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .anim-float-left { animation: floatSlow 5.5s ease-in-out infinite; }
+    .anim-float-right { animation: floatSlowRight 6.2s ease-in-out infinite; }
+    .anim-float-bob { animation: floatBob 4.8s ease-in-out infinite; }
+    .anim-float-bob-delay { animation: floatBob 5.4s ease-in-out 1.2s infinite; }
+
+    @keyframes tapRipple {
+      0% { transform: scale(0.4); opacity: 0; }
+      25% { transform: scale(1); opacity: 0.95; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .tap-ripple {
+      animation: tapRipple 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes scanSweep {
+      0% { top: 8%; opacity: 0; }
+      12% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { top: 92%; opacity: 0; }
+    }
+    .scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #0EA5E9, #A855F7, #F43F5E, transparent);
+      box-shadow: 0 0 18px 4px rgba(14, 165, 233, 0.55);
+      animation: scanSweep 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 6px 20px rgba(168, 85, 247, 0.30); }
+      50% { transform: scale(1.04); box-shadow: 0 8px 26px rgba(244, 63, 94, 0.42); }
+    }
+    .anim-badge-pulse { animation: softPulse 2.8s ease-in-out infinite; }
+
+    @keyframes emeraldPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 6px 20px rgba(16, 185, 129, 0.28); }
+      50% { transform: scale(1.04); box-shadow: 0 8px 26px rgba(16, 185, 129, 0.48); }
+    }
+    .anim-emerald-pulse { animation: emeraldPulse 3s ease-in-out 0.6s infinite; }
+
+    @keyframes reelFill {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .reel-bar-active {
+      animation: reelFill 4.5s linear forwards;
+    }
+
+    @keyframes subtleKenBurns {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
+    }
+    .ken-burns { animation: subtleKenBurns 9s ease-in-out infinite; }
   </style>
 </head>
-<body>
-  <div class="container">
-    <nav>
-      <a class="brand" href="./index.html"><img class="brand-icon" src="./icon.png" alt="CapySafe" style="object-fit:cover;" /> CapySafe</a>
-      <div class="nav-links">
-        <a href="https://apps.apple.com/app/id6844275480" style="color:#fff;">App Store ↗</a>
-        <a href="./support.html">Support</a>
-        <a href="./privacy.html">Privacy</a>
-      </div>
-    </nav>
+<body class="bg-white text-[#0D0D0F] antialiased m-0 p-0 overflow-x-hidden">
 
-    <section class="hero">
-      <img src="./icon.png" alt="CapySafe App Icon" style="width:84px;height:84px;border-radius:20px;box-shadow:0 12px 28px rgba(0,0,0,0.45);margin-bottom:16px;display:block;margin-left:auto;margin-right:auto;" />
-      <div class="pill">● 100% OFFLINE ON-DEVICE PRIVACY</div>
-      <h1>Reclaim iPhone Storage.<br/>Protect Private Memories.</h1>
-      <p class="subtitle">
-        Smart photo &amp; video cleanup paired with a strict Face ID local Vault—running 100% offline on your iPhone with zero cloud servers and zero tracking.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://apps.apple.com/app/id6844275480"> Download on the App Store</a>
-        <a class="btn btn-glass" href="./support.html">Help &amp; Support</a>
-        <a class="btn btn-glass" href="./privacy.html">Privacy Policy</a>
-      </div>
-    </section>
+  <!-- =========================================================
+       TOP NAVIGATION
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/88 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 text-[#0D0D0F] no-underline">
+        <img src="./icon.png" alt="CapySafe App Icon" class="w-9 h-9 rounded-[11px] shadow-sm object-cover" />
+        <span class="font-bold text-base tracking-tight">CapySafe</span>
+      </a>
 
-    <div class="grid">
-      <div class="card">
-        <h3>🎬 4K Video Slimming</h3>
-        <p>Compress oversized 4K videos to crisp 1080p or 720p HEVC right on your iPhone—saving 70–85% space without losing memories.</p>
-      </div>
-      <div class="card">
-        <h3>✨ Smart Photo Triage</h3>
-        <p>Clear old screenshots, Apple Vision duplicate bursts, and monthly camera roll clutter with a safe Trash review queue.</p>
-      </div>
-      <div class="card">
-        <h3>🛡️ Face ID Local Vault</h3>
-        <p>Save private copies as files on your iPhone, encrypted by iOS and opened only with Face ID. Never uploaded or backed up to the cloud.</p>
+      <nav class="hidden md:flex items-center gap-1 bg-[#F4F5F7] p-1 rounded-full border border-[#ECEEF2]">
+        <a href="#top" class="px-4 py-1.5 rounded-full bg-white text-xs font-semibold text-[#0D0D0F] shadow-sm">Private Vault</a>
+        <a href="#features" class="px-4 py-1.5 rounded-full text-xs font-medium text-[#6B7280] hover:text-[#0D0D0F] transition">Live Demos</a>
+        <a href="#organize" class="px-4 py-1.5 rounded-full text-xs font-medium text-[#6B7280] hover:text-[#0D0D0F] transition">Organize</a>
+        <a href="#shrinker" class="px-4 py-1.5 rounded-full text-xs font-medium text-[#6B7280] hover:text-[#0D0D0F] transition">4K Shrinker</a>
+        <a href="#privacy" class="px-4 py-1.5 rounded-full text-xs font-medium text-[#6B7280] hover:text-[#0D0D0F] transition">Security</a>
+        <a href="#faq" class="px-4 py-1.5 rounded-full text-xs font-medium text-[#6B7280] hover:text-[#0D0D0F] transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="#privacy" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full text-xs font-semibold text-[#0D0D0F] brand-gradient-border hover:opacity-90 transition">
+          100% Offline
+        </a>
+        <a href="https://apps.apple.com/app/id6844275480" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#0D0D0F] text-white text-xs font-semibold hover:bg-[#232329] transition">
+          <span></span> Download
+        </a>
       </div>
     </div>
+  </header>
 
-    <footer>
-      <p>© 2026 CapySafe. All rights reserved. • <a href="./privacy.html">Privacy Policy</a> • <a href="./support.html">Support</a></p>
-    </footer>
-  </div>
+  <!-- =========================================================
+       HERO SECTION — VAULT-FIRST POSITIONING + LIVE ANIMATED REEL
+       ========================================================= -->
+  <section id="top" class="relative pt-8 pb-10 px-5">
+    <div class="max-w-5xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-xs font-semibold text-[#059669] mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse"></span>
+        Face ID Private Vault • 0% Cloud • Free on iPhone
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl tracking-tight leading-[1.08] text-[#0D0D0F] mb-5">
+        <span class="font-normal">Keep Private Photos </span><span class="font-bold brand-text-gradient">Safe</span><br />
+        <span class="font-bold">Strictly On Your iPhone</span>
+      </h1>
+
+      <p class="text-sm sm:text-base text-[#6B7280] max-w-xl mx-auto leading-relaxed mb-7">
+        Lock personal photos, IDs, and private memories behind Face ID—completely separate from Apple Photos and iCloud. Plus built-in offline tools to organize your camera roll by month, sort IDs &amp; receipts, and shrink huge 4K videos.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
+        <a href="https://apps.apple.com/app/id6844275480" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full brand-bg-gradient text-white text-sm font-semibold shadow-lg shadow-[#F43F5E]/25 hover:opacity-95 hover:-translate-y-0.5 transition">
+          <span></span> Download CapySafe Free
+        </a>
+        <a href="#features" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-[#F4F5F7] text-sm font-semibold text-[#0D0D0F] hover:bg-[#E5E7EB] transition">
+          See How It Works ↓
+        </a>
+      </div>
+
+      <!-- HERO INTERACTIVE ANIMATED iPHONE REEL (VAULT FIRST!) -->
+      <div class="relative max-w-4xl mx-auto pt-2 pb-4">
+        <div class="absolute inset-x-10 top-8 bottom-12 rounded-[48px] dotted-backdrop opacity-80 pointer-events-none"></div>
+
+        <!-- Floating Mascot Badges -->
+        <div class="hidden md:flex absolute left-14 top-8 w-14 h-14 rounded-full bg-white float-card border border-[#ECEEF2] items-center justify-center p-1.5 anim-float-bob">
+          <img src="./capy_vault_180.png" alt="CapySafe Guard" class="w-full h-full object-contain" />
+        </div>
+        <div class="hidden md:flex absolute right-16 bottom-24 w-14 h-14 rounded-full bg-white float-card border border-[#ECEEF2] items-center justify-center p-1.5 anim-float-bob-delay">
+          <img src="./capy_clean_180.png" alt="Capy Tidy" class="w-full h-full object-contain" />
+        </div>
+
+        <!-- Left Floating Card (Primary: Face ID Local Vault) -->
+        <div class="hidden md:block absolute left-2 lg:left-6 bottom-32 z-20 w-64 rounded-2xl bg-white/95 backdrop-blur p-4 border border-[#ECEEF2] float-card text-left anim-float-left">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <img src="./icon.png" alt="CapySafe Icon" class="w-9 h-9 rounded-[10px] object-cover shadow-sm" />
+            <div>
+              <div class="text-xs font-bold text-[#0D0D0F]">Face ID Private Vault</div>
+              <div class="text-xs text-[#059669] font-semibold">Bulk Import 1,000+ Photos</div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-[#F1F3F5] text-xs">
+            <span class="text-[#6B7280]">iOS Encrypted Files</span>
+            <span class="font-bold text-[#059669]">0% Cloud</span>
+          </div>
+        </div>
+
+        <!-- Right Floating Card (Smart Organization) -->
+        <div class="hidden md:block absolute right-2 lg:right-6 top-16 z-20 w-64 rounded-2xl bg-white/95 backdrop-blur p-4 border border-[#ECEEF2] float-card text-left anim-float-right">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <img src="./capy_detective_180.png" alt="Organize Capy" class="w-10 h-10 rounded-xl bg-[#F0F9FF] p-1 object-contain" />
+            <div>
+              <div class="text-xs font-bold text-[#0D0D0F]">Smart Organization</div>
+              <div class="text-xs text-[#0EA5E9] font-semibold">IDs, Months &amp; Best Shots</div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-[#F1F3F5] text-xs">
+            <span class="text-[#6B7280]">6 Smart Categories</span>
+            <span class="font-bold text-[#A855F7]">100% On-Device</span>
+          </div>
+        </div>
+
+        <!-- Center Front-Facing iPhone Frame (STARTS ON PRIVATE VAULT!) -->
+        <div class="relative z-10 mx-auto w-[280px] sm:w-[308px] rounded-[46px] bg-[#0B0C10] p-2.5 phone-shadow border-[3px] border-[#272732]">
+          <div class="rounded-[36px] bg-[#090A0F] overflow-hidden relative">
+            <!-- Clean iOS Status Bar + Dynamic Island -->
+            <div class="relative z-30 flex items-center justify-between px-6 pt-3 pb-2 text-xs font-semibold text-white bg-[#090A0F]">
+              <span>9:41</span>
+              <div class="w-20 h-5 rounded-full bg-black border border-white/10"></div>
+              <span>5G • 92%</span>
+            </div>
+
+            <!-- Screen Viewport -->
+            <div class="relative w-full aspect-[9/16.2] bg-[#090A0F] overflow-hidden">
+              <!-- Slide 0 (PRIMARY): Private Face ID Vault -->
+              <div id="heroSlide0" class="hero-slide absolute inset-0 transition-all duration-700 opacity-100 scale-100">
+                <img src="./screen_vault.jpg" alt="CapySafe Private Local Vault" class="w-full h-full object-cover object-top ken-burns" />
+                <div class="absolute bottom-4 inset-x-3 z-20 rounded-2xl bg-[#11131B]/95 backdrop-blur-md border border-[#10B981]/45 p-3 shadow-2xl text-left">
+                  <div class="flex items-center justify-between text-[11px] font-bold text-white mb-1">
+                    <span>🔓 Face ID Vault Unlocked</span>
+                    <span class="text-[#34D399]">0% Cloud</span>
+                  </div>
+                  <div class="text-[10px] text-white/75">
+                    Local iOS-encrypted files • Invisible to Photos &amp; iCloud
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 1: Protect IDs & Passports -->
+              <div id="heroSlide1" class="hero-slide absolute inset-0 transition-all duration-700 opacity-0 scale-105 pointer-events-none">
+                <img src="./screen_screenshots.jpg" alt="CapySafe Smart ID & Document Organizer" class="w-full h-full object-cover object-top ken-burns" />
+                <div class="scan-line"></div>
+                <div class="absolute bottom-4 inset-x-3 z-20 rounded-2xl bg-[#11131B]/95 backdrop-blur-md border border-[#0EA5E9]/45 px-3 py-2.5 flex items-center justify-between shadow-2xl">
+                  <span class="text-[11px] font-semibold text-white">🛡 Find &amp; Lock Passports &amp; IDs</span>
+                  <span class="text-[10px] font-bold text-[#38BDF8]">On-Device</span>
+                </div>
+              </div>
+
+              <!-- Slide 2: Bonus — 4K Video Shrinker -->
+              <div id="heroSlide2" class="hero-slide absolute inset-0 transition-all duration-700 opacity-0 scale-105 pointer-events-none">
+                <img src="./screen_videos.jpg" alt="CapySafe 4K Video Shrinker" class="w-full h-full object-cover object-top ken-burns" />
+                <div class="absolute bottom-4 inset-x-3 z-20 rounded-2xl bg-[#11131B]/95 backdrop-blur-md border border-[#F43F5E]/40 p-3 shadow-2xl text-left">
+                  <div class="flex items-center justify-between text-[11px] font-bold text-white mb-1.5">
+                    <span>Bonus: 4K → 1080p HEVC</span>
+                    <span class="text-[#34D399]">-79%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden mb-1.5">
+                    <div class="h-full brand-bg-gradient rounded-full w-[78%]"></div>
+                  </div>
+                  <div class="flex justify-between text-[10px] text-white/70">
+                    <span>1.84 GB → 380 MB</span>
+                    <span>HDR &amp; Albums Kept ✓</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3: Bonus — Smart Clean Dashboard -->
+              <div id="heroSlide3" class="hero-slide absolute inset-0 transition-all duration-700 opacity-0 scale-105 pointer-events-none">
+                <img src="./screen_home.jpg" alt="CapySafe Clean Dashboard" class="w-full h-full object-cover object-top ken-burns" />
+                <div class="absolute top-0 inset-x-0 h-[38px] bg-[#090A0F] px-3.5 flex items-center justify-between z-20">
+                  <div class="flex items-center gap-2">
+                    <img src="./icon.png" alt="CapySafe" class="w-6 h-6 rounded-[7px] object-cover" />
+                    <span class="text-white font-bold text-sm tracking-tight">CapySafe</span>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#064E3B]/70 border border-[#10B981]/30 text-[10px] font-semibold text-[#34D399]">● On-Device</span>
+                </div>
+                <div class="absolute bottom-14 inset-x-3 z-20 rounded-2xl bg-[#11131B]/95 backdrop-blur-md border border-white/15 px-3 py-2 flex items-center justify-between shadow-xl">
+                  <span class="text-[11px] font-semibold text-white">Bonus: Tidy Your Camera Roll</span>
+                  <span class="text-[10px] font-bold text-[#F43F5E]">14.8 GB Freeable</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Feature Reel Switcher Pills (Vault First!) -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
+          <button onclick="selectHeroSlide(0)" id="heroPill0" class="hero-pill relative overflow-hidden px-3.5 py-2 rounded-full text-xs font-semibold bg-[#0D0D0F] text-white transition cursor-pointer">
+            <span class="relative z-10">1. Face ID Vault</span>
+            <span id="heroBar0" class="absolute bottom-0 left-0 h-0.5 brand-bg-gradient reel-bar-active"></span>
+          </button>
+          <button onclick="selectHeroSlide(1)" id="heroPill1" class="hero-pill relative overflow-hidden px-3.5 py-2 rounded-full text-xs font-semibold bg-[#F4F5F7] text-[#6B7280] hover:text-[#0D0D0F] transition cursor-pointer">
+            <span class="relative z-10">2. Smart Organize</span>
+            <span id="heroBar1" class="absolute bottom-0 left-0 h-0.5 brand-bg-gradient w-0"></span>
+          </button>
+          <button onclick="selectHeroSlide(2)" id="heroPill2" class="hero-pill relative overflow-hidden px-3.5 py-2 rounded-full text-xs font-semibold bg-[#F4F5F7] text-[#6B7280] hover:text-[#0D0D0F] transition cursor-pointer">
+            <span class="relative z-10">3. 4K Shrinker</span>
+            <span id="heroBar2" class="absolute bottom-0 left-0 h-0.5 brand-bg-gradient w-0"></span>
+          </button>
+          <button onclick="selectHeroSlide(3)" id="heroPill3" class="hero-pill relative overflow-hidden px-3.5 py-2 rounded-full text-xs font-semibold bg-[#F4F5F7] text-[#6B7280] hover:text-[#0D0D0F] transition cursor-pointer">
+            <span class="relative z-10">4. Clean Library</span>
+            <span id="heroBar3" class="absolute bottom-0 left-0 h-0.5 brand-bg-gradient w-0"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 1: 3-CARD LIVE ANIMATED FEATURE BENTO (VAULT FIRST!)
+       ========================================================= -->
+  <section id="features" class="px-5 py-8">
+    <div class="max-w-5xl mx-auto rounded-[32px] bg-[#F4F5F7] p-6 sm:p-10 border border-[#ECEEF2]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#059669] mb-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-ping"></span>
+            Privacy First • Built-In Extras
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0D0D0F]">
+            A Real Private Vault — Plus Smart Tools
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-[#6B7280]">
+          Lock away private items first, then tidy the rest at your own pace
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- ===============================================
+             CARD 1 (PRIMARY): FACE ID PRIVATE VAULT UNLOCK
+             =============================================== -->
+        <div class="rounded-3xl bg-white p-5 pb-0 border-2 border-[#10B981]/30 shadow-md flex flex-col justify-between overflow-hidden">
+          <div class="mb-5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#059669] mb-2">Primary • Face ID Vault</span>
+            <h3 class="text-base font-bold text-[#0D0D0F] mb-1">Lock 1,000+ Private Photos</h3>
+            <p class="text-xs text-[#6B7280] leading-relaxed">
+              Bulk-import straight from Albums or People picker. Stored locally with iOS encryption—invisible to Photos, Widgets &amp; iCloud.
+            </p>
+          </div>
+          <div class="mx-auto w-[224px] rounded-t-[28px] bg-[#0B0C10] p-1.5 pb-0 shadow-lg border-t border-x border-[#272732]">
+            <div class="relative w-full h-[285px] rounded-t-[22px] overflow-hidden bg-[#090A0F]">
+              <img id="vaultBgImg" src="./screen_vault.jpg" alt="CapySafe Private Local Vault" class="w-full h-full object-cover object-top block transition-all duration-700 blur-md scale-105" />
+
+              <div id="vaultLockOverlay" class="absolute inset-0 z-20 bg-[#090A0F]/65 backdrop-blur-md flex flex-col items-center justify-center p-4 text-center transition-all duration-700 opacity-100">
+                <div id="faceIdBox" class="w-16 h-16 rounded-2xl bg-white/10 border border-white/25 flex items-center justify-center mb-3 relative transition-all duration-500">
+                  <svg id="faceIdSvg" class="w-9 h-9 text-white transition-all duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3H5a2 2 0 0 0-2 2v2" />
+                    <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+                    <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+                    <path d="M17 21h2a2 2 0 0 0 2-2v-2" />
+                    <path d="M9 9v1" />
+                    <path d="M15 9v1" />
+                    <path d="M12 9v3.5a1 1 0 0 1-1 1" />
+                    <path d="M9.5 15.5a3.5 3.5 0 0 0 5 0" />
+                  </svg>
+                  <svg id="faceIdCheck" class="hidden w-9 h-9 text-[#34D399]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </div>
+                <div id="vaultLockTitle" class="text-xs font-bold text-white mb-0.5">Private Vault Locked</div>
+                <div id="vaultLockSub" class="text-[10px] text-white/70">Scanning Face ID…</div>
+              </div>
+
+              <div id="vaultUnlockedPill" class="absolute bottom-2.5 inset-x-2.5 z-30 rounded-xl bg-[#059669]/95 text-white px-2.5 py-1.5 text-[10px] font-bold flex items-center justify-between shadow-lg transition-all duration-500 translate-y-8 opacity-0">
+                <span>🔓 Vault Unlocked</span>
+                <span class="bg-white/20 px-1.5 py-0.5 rounded-md">0% Cloud</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===============================================
+             CARD 2: SMART PHOTO ORGANIZATION
+             =============================================== -->
+        <div class="rounded-3xl bg-white p-5 pb-0 border border-[#ECEEF2] shadow-sm flex flex-col justify-between overflow-hidden">
+          <div class="mb-5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F0F9FF] text-[#0EA5E9] mb-2">Smart Organization</span>
+            <h3 class="text-base font-bold text-[#0D0D0F] mb-1">Auto-Sort IDs, Receipts &amp; Clutter</h3>
+            <p class="text-xs text-[#6B7280] leading-relaxed">
+              On-device Vision organizes your camera roll into 6 smart buckets—keeping passports, IDs, and receipts safe while surfacing throwaway screenshots.
+            </p>
+          </div>
+          <div class="mx-auto w-[224px] rounded-t-[28px] bg-[#0B0C10] p-1.5 pb-0 shadow-lg border-t border-x border-[#272732]">
+            <div class="relative w-full h-[285px] rounded-t-[22px] overflow-hidden bg-[#090A0F]">
+              <img src="./screen_screenshots.jpg" alt="CapySafe Screenshots Organizer" class="w-full h-full object-cover object-top block" />
+              <div id="visionScanLine" class="scan-line z-20"></div>
+
+              <div id="tagId" class="absolute top-12 left-2.5 z-20 px-2.5 py-1 rounded-full bg-[#059669]/95 text-white text-[10px] font-bold shadow-lg flex items-center gap-1 transition-all duration-400 scale-75 opacity-0">
+                <span>🛡</span> Passport · Protected
+              </div>
+              <div id="tagReceipt" class="absolute top-24 right-2.5 z-20 px-2.5 py-1 rounded-full bg-[#0EA5E9]/95 text-white text-[10px] font-bold shadow-lg flex items-center gap-1 transition-all duration-400 scale-75 opacity-0">
+                <span>🧾</span> Receipt · Kept
+              </div>
+              <div id="tagClutter" class="absolute bottom-14 left-2.5 right-2.5 z-20 rounded-xl bg-[#0F111A]/95 backdrop-blur-md border border-[#F43F5E]/40 px-2.5 py-2 text-[10px] text-white flex items-center justify-between shadow-xl transition-all duration-400 translate-y-4 opacity-0">
+                <span class="font-semibold">🗑 48 Old Screenshots</span>
+                <span class="text-[#F43F5E] font-bold">1.2 GB Ready</span>
+              </div>
+              <div id="visionDonePill" class="absolute bottom-2.5 inset-x-2.5 z-30 rounded-xl bg-[#0EA5E9] text-white px-2.5 py-1.5 text-[10px] font-bold text-center shadow-lg transition-all duration-400 translate-y-8 opacity-0">
+                ✓ Sensitive Docs Safe to Vault
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===============================================
+             CARD 3 (BONUS): 4K VIDEO SHRINKER IN ACTION
+             =============================================== -->
+        <div class="rounded-3xl bg-white p-5 pb-0 border border-[#ECEEF2] shadow-sm flex flex-col justify-between overflow-hidden">
+          <div class="mb-5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FFF1F2] text-[#F43F5E] mb-2">Bonus • Hardware HEVC</span>
+            <h3 class="text-base font-bold text-[#0D0D0F] mb-1">Shrink Huge 4K Videos Offline</h3>
+            <p class="text-xs text-[#6B7280] leading-relaxed">
+              Running low on iPhone storage? Compress big videos by 65–85% right on your chip while keeping HDR, GPS, Favorites &amp; albums.
+            </p>
+          </div>
+          <div class="mx-auto w-[224px] rounded-t-[28px] bg-[#0B0C10] p-1.5 pb-0 shadow-lg border-t border-x border-[#272732]">
+            <div class="relative w-full h-[285px] rounded-t-[22px] overflow-hidden bg-[#090A0F]">
+              <img src="./screen_videos.jpg" alt="CapySafe Large Videos" class="w-full h-full object-cover object-top block" />
+
+              <div id="shrinkTapDot" class="hidden absolute left-[34%] top-[44%] w-9 h-9 -ml-4 -mt-4 rounded-full border-2 border-[#F43F5E] bg-[#F43F5E]/25 z-30 pointer-events-none"></div>
+
+              <div id="shrinkOverlay" class="absolute inset-x-2 bottom-2.5 z-20 rounded-2xl bg-[#0F111A]/95 backdrop-blur-md border border-white/15 p-3 shadow-2xl transition-all duration-500 translate-y-2 opacity-0">
+                <div class="flex items-center justify-between text-[10px] font-bold text-white mb-1">
+                  <span id="shrinkStatusLabel" class="truncate">Shrinking IMG_2425.MOV…</span>
+                  <span id="shrinkPctLabel" class="text-[#F43F5E] tabular-nums">0%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden mb-2">
+                  <div id="shrinkProgressBar" class="h-full rounded-full brand-bg-gradient transition-all duration-150" style="width:0%"></div>
+                </div>
+                <div class="flex items-center justify-between text-[10px]">
+                  <span id="shrinkSizeLabel" class="text-white/75 tabular-nums">1.84 GB → …</span>
+                  <span id="shrinkEtaLabel" class="text-[#A855F7] font-semibold tabular-nums">~14s left</span>
+                </div>
+              </div>
+
+              <div id="shrinkDoneToast" class="absolute top-2.5 inset-x-2 z-30 rounded-xl bg-[#059669] text-white px-2.5 py-2 shadow-xl flex items-center justify-between text-[10px] font-bold transition-all duration-500 -translate-y-12 opacity-0">
+                <span>✓ Saved 1.46 GB (-79%)</span>
+                <span class="bg-white/20 px-1.5 py-0.5 rounded-md">HDR Kept</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 2: PRIVACY & SECURITY ARCHITECTURE (ELEVATED!)
+       ========================================================= -->
+  <section id="privacy" class="px-5 py-14 text-center">
+    <div class="max-w-4xl mx-auto">
+      <div class="w-28 h-28 mx-auto mb-6 rounded-[32px] bg-[#F4F5F7] border border-[#ECEEF2] shadow-md flex items-center justify-center relative p-3 anim-float-bob">
+        <img src="./capy_vault_180.png" alt="CapySafe Guard Mascot" class="w-full h-full object-contain" />
+        <span class="absolute -bottom-2.5 px-3 py-0.5 rounded-full bg-white border border-[#ECEEF2] shadow text-xs font-bold text-[#059669]">
+          0% Cloud
+        </span>
+      </div>
+
+      <div class="text-xs font-semibold text-[#059669] mb-2">Offline by Architecture</div>
+      <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-[#0D0D0F] mb-4">
+        Why Your Vault Stays Truly Private
+      </h2>
+      <p class="text-sm sm:text-base text-[#6B7280] leading-relaxed max-w-xl mx-auto mb-8">
+        Most vault apps upload your photos to their cloud servers or lock them behind monthly paywalls. CapySafe has zero servers, zero accounts, and works 100% in Airplane Mode.
+      </p>
+
+      <!-- 3 Security Pillars -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 text-left">
+        <div class="rounded-2xl bg-[#F7F8FA] border border-[#ECEEF2] p-5">
+          <div class="text-sm font-bold text-[#0D0D0F] mb-1">🔒 Face ID + Safe Copy First</div>
+          <p class="text-xs text-[#6B7280] leading-relaxed">
+            Saves your private copy inside CapySafe first before asking iOS to remove the public copy from Apple Photos.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-[#F7F8FA] border border-[#ECEEF2] p-5">
+          <div class="text-sm font-bold text-[#0D0D0F] mb-1">🛡 iOS File Encryption</div>
+          <p class="text-xs text-[#6B7280] leading-relaxed">
+            Stored strictly inside CapySafe's local sandbox with iOS Complete File Protection and excluded from iCloud backups.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-[#F7F8FA] border border-[#ECEEF2] p-5">
+          <div class="text-sm font-bold text-[#0D0D0F] mb-1">📁 Bulk Import 1,000+ Photos</div>
+          <p class="text-xs text-[#6B7280] leading-relaxed">
+            Filter by year or pick directly from Apple Photos Albums &amp; People—move years of photos into your Vault in one go.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="https://apps.apple.com/app/id6844275480" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 px-6 py-3 rounded-full brand-bg-gradient text-white text-xs sm:text-sm font-semibold shadow-md shadow-[#F43F5E]/20 hover:opacity-95 transition">
+           Download CapySafe Free
+        </a>
+        <a href="./privacy.html" target="_blank" rel="noopener"
+           class="inline-flex items-center px-6 py-3 rounded-full bg-[#F4F5F7] text-[#0D0D0F] text-xs sm:text-sm font-semibold hover:bg-[#E5E7EB] transition">
+          Read Privacy Policy ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 3: PHOTO ORGANIZATION & CLEANUP SUITE (CLEARLY VISIBLE!)
+       ========================================================= -->
+  <section id="organize" class="px-5 py-14 bg-[#FAFAFC] border-y border-[#ECEEF2]">
+    <div class="max-w-5xl mx-auto text-center">
+      <div class="text-xs font-semibold text-[#0EA5E9] mb-2">Smart Photo Organization • Built Right In</div>
+      <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-[#0D0D0F] mb-3">
+        Organize &amp; Tidy Your Entire Camera Roll
+      </h2>
+      <p class="text-sm text-[#6B7280] max-w-xl mx-auto mb-8">
+        Beyond your Private Vault, CapySafe brings calm to years of photo clutter—browse by month, auto-sort important documents, pick the best portrait from bursts, and see exact gigabytes freed.
+      </p>
+
+      <!-- 3 Clear Organization Feature Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 text-left">
+        <div class="rounded-2xl bg-white border border-[#ECEEF2] p-4 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-2">
+            <img src="./capy_clean_180.png" alt="Month Review" class="w-9 h-9 rounded-xl bg-[#FDF2F8] p-1 object-contain" />
+            <div class="text-sm font-bold text-[#0D0D0F]">Organize by Month &amp; Year</div>
+          </div>
+          <p class="text-xs text-[#6B7280] leading-relaxed">
+            Switch between <strong>Filmstrip</strong>, <strong>Swipe</strong>, and <strong>Grid</strong> modes to review one month at a time—keep, trash, or send straight to your Vault in one tap.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-[#ECEEF2] p-4 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-2">
+            <img src="./capy_detective_180.png" alt="Smart Sorter" class="w-9 h-9 rounded-xl bg-[#F0F9FF] p-1 object-contain" />
+            <div class="text-sm font-bold text-[#0D0D0F]">6-Category Smart Sorter</div>
+          </div>
+          <p class="text-xs text-[#6B7280] leading-relaxed">
+            Separates <strong>IDs &amp; Passports</strong>, <strong>Receipts</strong>, <strong>Notes</strong>, and <strong>Important Docs</strong> from old screenshots so you never delete something vital.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-[#ECEEF2] p-4 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-2">
+            <img src="./capy_zen_180.png" alt="Best Shot Picker" class="w-9 h-9 rounded-xl bg-[#F5F3FF] p-1 object-contain" />
+            <div class="text-sm font-bold text-[#0D0D0F]">Best-Shot Portrait Picker</div>
+          </div>
+          <p class="text-xs text-[#6B7280] leading-relaxed">
+            Groups near-identical bursts of people by year and highlights the sharpest, eyes-open winner—making it effortless to drop the 9 blurry duplicates.
+          </p>
+        </div>
+      </div>
+
+      <div class="relative flex items-center justify-center gap-3 sm:gap-5 mb-10">
+        <!-- Left Screen: Similar & Burst Shots -->
+        <div class="hidden sm:block relative w-[225px] rounded-[36px] bg-[#0B0C10] p-2 shadow-xl border-2 border-[#272732] -rotate-3 translate-y-4">
+          <div class="rounded-[28px] bg-[#090A0F] overflow-hidden relative">
+            <div class="flex items-center justify-between px-4 pt-2 pb-1 text-[10px] font-semibold text-white">
+              <span>9:41</span>
+              <div class="w-14 h-3.5 rounded-full bg-black"></div>
+              <span>5G</span>
+            </div>
+            <img src="./screen_similar.jpg" alt="CapySafe Similar Shots" class="w-full block" />
+            <div class="absolute bottom-3 inset-x-2.5 rounded-full brand-bg-gradient text-white text-[10px] font-bold py-1.5 px-2.5 shadow-lg anim-badge-pulse">
+              ★ Best Shot Picked · Eyes Open
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Forward Screen: Space Cleared Celebration -->
+        <div class="relative z-10 w-[255px] sm:w-[270px] rounded-[42px] bg-[#0B0C10] p-2.5 phone-shadow border-[3px] border-[#272732]">
+          <div class="rounded-[32px] bg-[#090A0F] overflow-hidden relative">
+            <div class="flex items-center justify-between px-5 pt-2.5 pb-1.5 text-xs font-semibold text-white">
+              <span>9:41</span>
+              <div class="w-16 h-4 rounded-full bg-black"></div>
+              <span>92%</span>
+            </div>
+            <img src="./screen_cleared.jpg" alt="CapySafe Cleanup Summary" class="w-full block" />
+            <div class="absolute bottom-3.5 inset-x-3 rounded-2xl bg-[#059669]/95 backdrop-blur text-white text-xs font-bold py-2 px-3 shadow-xl anim-emerald-pulse flex items-center justify-between">
+              <span>✓ Space Reclaimed</span>
+              <span class="tabular-nums">3.42 GB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Screen: Clean Dashboard (with CapySafe Header!) -->
+        <div class="hidden sm:block relative w-[225px] rounded-[36px] bg-[#0B0C10] p-2 shadow-xl border-2 border-[#272732] rotate-3 translate-y-4">
+          <div class="rounded-[28px] bg-[#090A0F] overflow-hidden relative">
+            <div class="flex items-center justify-between px-4 pt-2 pb-1 text-[10px] font-semibold text-white">
+              <span>9:41</span>
+              <div class="w-14 h-3.5 rounded-full bg-black"></div>
+              <span>5G</span>
+            </div>
+            <div class="relative">
+              <img src="./screen_home.jpg" alt="CapySafe Dashboard" class="w-full block" />
+              <div class="absolute top-0 inset-x-0 h-[30px] bg-[#090A0F] px-2.5 flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <img src="./icon.png" alt="CapySafe" class="w-4 h-4 rounded-[4px] object-cover" />
+                  <span class="text-white font-bold text-[11px]">CapySafe</span>
+                </div>
+                <span class="text-[8px] font-semibold text-[#34D399]">● Offline</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Split Video Shrinker Estimator inside Bonus Section -->
+      <div id="shrinker" class="max-w-5xl mx-auto mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-left">
+        <div class="lg:col-span-6 space-y-4">
+          <div class="text-xs font-semibold text-[#F43F5E]">Bonus Tool • Offline Hardware HEVC</div>
+          <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0D0D0F] leading-tight">
+            Need Extra Storage? Shrink Videos Without Deleting.
+          </h3>
+          <p class="text-sm text-[#6B7280] leading-relaxed">
+            Compress huge 4K clips right on your iPhone chip with 1-tap replace original—preserving HDR brightness, original date, GPS, Favorites, and custom Apple Photos albums.
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs font-semibold text-[#0D0D0F]">
+            <span class="px-3 py-1.5 rounded-full bg-white border border-[#ECEEF2]">✓ 1-Tap Replace Original</span>
+            <span class="px-3 py-1.5 rounded-full bg-white border border-[#ECEEF2]">✓ Keeps HDR &amp; Albums</span>
+            <span class="px-3 py-1.5 rounded-full bg-white border border-[#ECEEF2]">✓ 30-Day Recently Deleted Safety</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-[28px] capy-pastel-shell p-4 sm:p-6 border border-[#ECEEF2]">
+            <div class="rounded-3xl bg-white p-5 shadow-xl border border-[#ECEEF2] space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-semibold text-[#A855F7]">Interactive Shrink Estimator</div>
+                  <div class="text-sm sm:text-base font-bold text-[#0D0D0F]">See How Much Space You'll Save</div>
+                </div>
+                <div class="inline-flex p-1 rounded-full bg-[#F4F5F7] border border-[#ECEEF2]">
+                  <button id="mode1080" onclick="setCalcMode('1080p')" class="px-3 py-1 rounded-full text-xs font-semibold brand-bg-gradient text-white transition">1080p HD</button>
+                  <button id="mode720" onclick="setCalcMode('720p')" class="px-3 py-1 rounded-full text-xs font-semibold text-[#6B7280] transition">720p Max</button>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-semibold">
+                  <span class="text-[#6B7280]">Original Video Size</span>
+                  <span id="origReadout" class="text-sm font-extrabold text-[#0D0D0F]">1.0 GB</span>
+                </div>
+                <input id="sizeSlider" type="range" min="100" max="3000" step="50" value="1000"
+                       oninput="updateCalc()"
+                       class="w-full accent-[#A855F7] cursor-pointer" />
+              </div>
+
+              <div class="rounded-2xl bg-[#F7F8FA] p-4 border border-[#ECEEF2] space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="text-xs text-[#6B7280]">New Slim Copy</div>
+                    <div id="newReadout" class="text-2xl font-extrabold text-[#059669]">240 MB</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-xs text-[#6B7280]">Space Freed</div>
+                    <div id="savedReadout" class="text-2xl font-extrabold brand-text-gradient">760 MB</div>
+                  </div>
+                </div>
+                <div class="w-full h-2 rounded-full bg-[#E5E7EB] overflow-hidden">
+                  <div id="barFill" class="h-full rounded-full transition-all duration-200 brand-bg-gradient" style="width:24%;"></div>
+                </div>
+                <div class="flex items-center justify-between text-xs text-[#6B7280]">
+                  <span id="pctReadout" class="font-semibold text-[#059669]">✓ ~76% smaller</span>
+                  <span id="etaReadout">Est. encode: ~28s offline</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 4: 13 LANGUAGES COVERAGE
+       ========================================================= -->
+  <section class="px-5 py-12 text-center">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex flex-wrap justify-center gap-2.5 mb-7">
+        <span class="px-3.5 py-2 rounded-full bg-[#F7F8FA] border border-[#ECEEF2] text-xs font-semibold text-[#0D0D0F]">🇺🇸 English</span>
+        <span class="px-3.5 py-2 rounded-full bg-[#F7F8FA] border border-[#ECEEF2] text-xs font-semibold text-[#0D0D0F]">🇨🇳 简体中文</span>
+        <span class="px-3.5 py-2 rounded-full bg-[#F7F8FA] border border-[#ECEEF2] text-xs font-semibold text-[#0D0D0F]">🇹🇼 繁體中文</span>
+        <span class="px-3.5 py-2 rounded-full bg-[#F7F8FA] border border-[#ECEEF2] text-xs font-semibold text-[#0D0D0F]">🇪🇸 Español</span>
+        <span class="px-3.5 py-2 rounded-full bg-[#F7F8FA] border border-[#ECEEF2] text-xs font-semibold text-[#0D0D0F]">🇯🇵 日本語</span>
+        <span class="px-3.5 py-2 rounded-full bg-[#F7F8FA] border border-[#ECEEF2] text-xs font-semibold text-[#0D0D0F]">🇰🇷 한국어</span>
+        <span class="px-3.5 py-2 rounded-full bg-[#F7F8FA] border border-[#ECEEF2] text-xs font-semibold text-[#0D0D0F]">🇫🇷 Français</span>
+        <span class="px-3.5 py-2 rounded-full bg-[#F7F8FA] border border-[#ECEEF2] text-xs font-semibold text-[#0D0D0F]">🇩🇪 Deutsch</span>
+        <span class="px-3.5 py-2 rounded-full bg-[#F7F8FA] border border-[#ECEEF2] text-xs font-semibold text-[#0D0D0F]">🇧🇷 Português</span>
+        <span class="px-3.5 py-2 rounded-full bg-[#F7F8FA] border border-[#ECEEF2] text-xs font-semibold text-[#0D0D0F]">🇮🇳 हिन्दी</span>
+        <span class="px-3.5 py-2 rounded-full bg-white brand-gradient-border text-xs font-semibold text-[#0D0D0F] shadow-sm">🇸🇦 العربية (RTL)</span>
+        <span class="px-3.5 py-2 rounded-full bg-[#F7F8FA] border border-[#ECEEF2] text-xs font-semibold text-[#0D0D0F]">🇻🇳 Tiếng Việt</span>
+        <span class="px-3.5 py-2 rounded-full bg-[#F7F8FA] border border-[#ECEEF2] text-xs font-semibold text-[#0D0D0F]">🇮🇩 Indonesia</span>
+      </div>
+
+      <div class="text-xs font-semibold text-[#0EA5E9] mb-2">13 Native Languages</div>
+      <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0D0D0F] mb-2">
+        Private Photo Security Worldwide
+      </h2>
+      <p class="text-sm text-[#6B7280] max-w-lg mx-auto">
+        Full right-to-left Arabic support, localized ID &amp; receipt detection, and instant language switching inside a tiny 6 MB app.
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 5: FAQ ACCORDION (VAULT QUESTIONS FIRST!)
+       ========================================================= -->
+  <section id="faq" class="px-5 py-12">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-8">
+        <div class="text-xs font-semibold text-[#059669] mb-2">FAQ</div>
+        <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-[#0D0D0F]">
+          Frequently Asked Questions
+        </h2>
+      </div>
+      <div id="faqList" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 6: 3-BAND ROUNDED FOOTER
+       ========================================================= -->
+  <footer class="px-5 pt-8 pb-12">
+    <div class="max-w-5xl mx-auto rounded-[32px] bg-[#F4F5F7] p-6 sm:p-8 border border-[#ECEEF2] space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-2">
+        <div>
+          <div class="text-lg font-bold text-[#0D0D0F]">Download CapySafe</div>
+          <div class="text-xs sm:text-sm text-[#6B7280]">Offline Face ID Private Vault + Built-In Photo Tools • Currently Free • iOS 17+</div>
+        </div>
+        <a href="https://apps.apple.com/app/id6844275480" target="_blank" rel="noopener"
+           class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#0D0D0F] text-white text-xs sm:text-sm font-semibold hover:bg-[#232329] transition">
+           Get it on App Store
+        </a>
+      </div>
+
+      <div class="rounded-3xl bg-white p-6 sm:p-8 border border-[#ECEEF2] grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-6 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <img src="./icon.png" alt="CapySafe" class="w-9 h-9 rounded-[10px] object-cover shadow-sm" />
+            <span class="font-bold text-base text-[#0D0D0F]">CapySafe</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#6B7280] leading-relaxed max-w-sm">
+            100% offline Face ID private photo vault for iPhone—with built-in smart ID protection, hardware HEVC video shrinking, and camera roll cleanup.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#9CA3AF]">Product</div>
+          <div class="flex flex-col gap-2 text-xs sm:text-sm font-medium text-[#0D0D0F]">
+            <a href="#features" class="hover:text-[#F43F5E] transition">Private Vault ↗</a>
+            <a href="#organize" class="hover:text-[#F43F5E] transition">Photo Organization ↗</a>
+            <a href="#shrinker" class="hover:text-[#F43F5E] transition">4K Video Shrinker ↗</a>
+            <a href="#privacy" class="hover:text-[#F43F5E] transition">Offline Security ↗</a>
+            <a href="#faq" class="hover:text-[#F43F5E] transition">FAQ ↗</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#9CA3AF]">Links</div>
+          <div class="flex flex-col gap-2 text-xs sm:text-sm font-medium text-[#0D0D0F]">
+            <a href="https://apps.apple.com/app/id6844275480" target="_blank" rel="noopener" class="hover:text-[#F43F5E] transition">App Store ↗</a>
+            <a href="./privacy.html" target="_blank" rel="noopener" class="hover:text-[#F43F5E] transition">Privacy Policy ↗</a>
+            <a href="./support.html" target="_blank" rel="noopener" class="hover:text-[#F43F5E] transition">Help &amp; Support ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 px-2 text-xs text-[#6B7280]">
+        <div>© 2026 CapySafe. All Rights Reserved.</div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-full bg-white border border-[#ECEEF2] font-semibold text-[#059669]">● 100% Offline</span>
+          <span class="px-2.5 py-1 rounded-full bg-white border border-[#ECEEF2] font-semibold text-[#0D0D0F]">Zero Cloud</span>
+          <span class="px-2.5 py-1 rounded-full bg-white border border-[#ECEEF2] font-semibold text-[#0D0D0F]">iOS 17+</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* 1. HERO AUTO-PLAYING REEL (STARTS ON PRIVATE VAULT) */
+    let heroIdx = 0;
+    let heroTimer = null;
+
+    function selectHeroSlide(idx) {
+      heroIdx = idx;
+      for (let i = 0; i < 4; i++) {
+        const slide = document.getElementById('heroSlide' + i);
+        const pill = document.getElementById('heroPill' + i);
+        const bar = document.getElementById('heroBar' + i);
+        if (i === idx) {
+          slide.classList.remove('opacity-0', 'scale-105', 'pointer-events-none');
+          slide.classList.add('opacity-100', 'scale-100');
+          pill.className = 'hero-pill relative overflow-hidden px-3.5 py-2 rounded-full text-xs font-semibold bg-[#0D0D0F] text-white transition cursor-pointer';
+          bar.classList.remove('reel-bar-active', 'w-0');
+          void bar.offsetWidth;
+          bar.classList.add('reel-bar-active');
+        } else {
+          slide.classList.remove('opacity-100', 'scale-100');
+          slide.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+          pill.className = 'hero-pill relative overflow-hidden px-3.5 py-2 rounded-full text-xs font-semibold bg-[#F4F5F7] text-[#6B7280] hover:text-[#0D0D0F] transition cursor-pointer';
+          bar.classList.remove('reel-bar-active');
+          bar.classList.add('w-0');
+        }
+      }
+      if (heroTimer) clearInterval(heroTimer);
+      heroTimer = setInterval(() => {
+        selectHeroSlide((heroIdx + 1) % 4);
+      }, 4500);
+    }
+
+    /* 2. ANIMATED DEMO 1 — FACE ID PRIVATE VAULT UNLOCK */
+    function runVaultLoop() {
+      const bg = document.getElementById('vaultBgImg');
+      const overlay = document.getElementById('vaultLockOverlay');
+      const box = document.getElementById('faceIdBox');
+      const faceSvg = document.getElementById('faceIdSvg');
+      const checkSvg = document.getElementById('faceIdCheck');
+      const title = document.getElementById('vaultLockTitle');
+      const sub = document.getElementById('vaultLockSub');
+      const pill = document.getElementById('vaultUnlockedPill');
+
+      bg.classList.add('blur-md', 'scale-105');
+      overlay.classList.remove('opacity-0', 'pointer-events-none');
+      box.className = 'w-16 h-16 rounded-2xl bg-white/10 border border-white/25 flex items-center justify-center mb-3 relative transition-all duration-500';
+      faceSvg.classList.remove('hidden', 'text-[#38BDF8]');
+      faceSvg.classList.add('text-white');
+      checkSvg.classList.add('hidden');
+      title.textContent = 'Private Vault Locked';
+      sub.textContent = 'Tap to unlock with Face ID';
+      pill.classList.add('translate-y-8', 'opacity-0');
+
+      setTimeout(() => {
+        box.className = 'w-16 h-16 rounded-2xl bg-[#0EA5E9]/20 border-2 border-[#38BDF8] flex items-center justify-center mb-3 relative scale-105 transition-all duration-400';
+        faceSvg.classList.remove('text-white');
+        faceSvg.classList.add('text-[#38BDF8]');
+        sub.textContent = 'Scanning Face ID…';
+      }, 900);
+
+      setTimeout(() => {
+        box.className = 'w-16 h-16 rounded-2xl bg-[#10B981]/25 border-2 border-[#34D399] flex items-center justify-center mb-3 relative scale-100 transition-all duration-300';
+        faceSvg.classList.add('hidden');
+        checkSvg.classList.remove('hidden');
+        title.textContent = 'Face ID Verified';
+        sub.textContent = 'Opening Local Vault…';
+      }, 1900);
+
+      setTimeout(() => {
+        overlay.classList.add('opacity-0', 'pointer-events-none');
+        bg.classList.remove('blur-md', 'scale-105');
+        pill.classList.remove('translate-y-8', 'opacity-0');
+      }, 2600);
+    }
+
+    /* 3. ANIMATED DEMO 2 — SMART IDs & DOCS SCANNER */
+    function runVisionLoop() {
+      const t1 = document.getElementById('tagId');
+      const t2 = document.getElementById('tagReceipt');
+      const t3 = document.getElementById('tagClutter');
+      const done = document.getElementById('visionDonePill');
+
+      [t1, t2].forEach(el => { el.classList.add('scale-75', 'opacity-0'); });
+      t3.classList.add('translate-y-4', 'opacity-0');
+      done.classList.add('translate-y-8', 'opacity-0');
+
+      setTimeout(() => t1.classList.remove('scale-75', 'opacity-0'), 700);
+      setTimeout(() => t2.classList.remove('scale-75', 'opacity-0'), 1450);
+      setTimeout(() => t3.classList.remove('translate-y-4', 'opacity-0'), 2200);
+      setTimeout(() => done.classList.remove('translate-y-8', 'opacity-0'), 3000);
+    }
+
+    /* 4. ANIMATED DEMO 3 — BONUS 4K VIDEO SHRINKER */
+    function runShrinkLoop() {
+      const tap = document.getElementById('shrinkTapDot');
+      const overlay = document.getElementById('shrinkOverlay');
+      const bar = document.getElementById('shrinkProgressBar');
+      const pct = document.getElementById('shrinkPctLabel');
+      const sizeLbl = document.getElementById('shrinkSizeLabel');
+      const etaLbl = document.getElementById('shrinkEtaLabel');
+      const statusLbl = document.getElementById('shrinkStatusLabel');
+      const toast = document.getElementById('shrinkDoneToast');
+
+      toast.classList.add('-translate-y-12', 'opacity-0');
+      overlay.classList.add('translate-y-2', 'opacity-0');
+      bar.style.width = '0%';
+      pct.textContent = '0%';
+      sizeLbl.textContent = '1.84 GB → …';
+      etaLbl.textContent = '~14s left';
+      statusLbl.textContent = 'Shrinking IMG_2425.MOV…';
+
+      setTimeout(() => {
+        tap.classList.remove('hidden', 'tap-ripple');
+        void tap.offsetWidth;
+        tap.classList.add('tap-ripple');
+      }, 400);
+
+      setTimeout(() => {
+        tap.classList.add('hidden');
+        overlay.classList.remove('translate-y-2', 'opacity-0');
+        let p = 0;
+        const tick = setInterval(() => {
+          p += 4;
+          if (p >= 100) {
+            p = 100;
+            clearInterval(tick);
+            bar.style.width = '100%';
+            pct.textContent = '100%';
+            statusLbl.textContent = '✓ Slim HEVC Copy Ready';
+            sizeLbl.textContent = '1.84 GB → 380 MB';
+            etaLbl.textContent = 'Done!';
+            toast.classList.remove('-translate-y-12', 'opacity-0');
+          } else {
+            bar.style.width = p + '%';
+            pct.textContent = p + '%';
+            const rem = Math.max(1, Math.round(14 * (1 - p / 100)));
+            const curMB = Math.round(1840 - (1460 * (p / 100)));
+            sizeLbl.textContent = curMB >= 1000 ? `1.84 GB → ${(curMB/1000).toFixed(2)} GB` : `1.84 GB → ${curMB} MB`;
+            etaLbl.textContent = `~${rem}s left`;
+          }
+        }, 95);
+      }, 950);
+    }
+
+    /* 5. SHRINK CALCULATOR */
+    let calcMode = '1080p';
+    function setCalcMode(mode) {
+      calcMode = mode;
+      const b1 = document.getElementById('mode1080');
+      const b2 = document.getElementById('mode720');
+      if (mode === '1080p') {
+        b1.className = 'px-3 py-1 rounded-full text-xs font-semibold brand-bg-gradient text-white transition';
+        b2.className = 'px-3 py-1 rounded-full text-xs font-semibold text-[#6B7280] transition';
+      } else {
+        b2.className = 'px-3 py-1 rounded-full text-xs font-semibold brand-bg-gradient text-white transition';
+        b1.className = 'px-3 py-1 rounded-full text-xs font-semibold text-[#6B7280] transition';
+      }
+      updateCalc();
+    }
+
+    function fmtMB(mb) {
+      if (mb >= 1000) return (mb / 1000).toFixed(2).replace(/\.00$/, '.0') + ' GB';
+      return Math.round(mb) + ' MB';
+    }
+
+    function updateCalc() {
+      const origMB = parseInt(document.getElementById('sizeSlider').value, 10);
+      const keepRatio = calcMode === '1080p' ? 0.24 : 0.14;
+      const newMB = Math.max(15, Math.round(origMB * keepRatio));
+      const savedMB = Math.max(0, origMB - newMB);
+      const pct = Math.round((savedMB / origMB) * 100);
+      const estSec = Math.max(4, Math.round((origMB / 1000) * (calcMode === '1080p' ? 28 : 20)));
+      const etaStr = estSec >= 60 ? `~${Math.floor(estSec / 60)}m ${estSec % 60}s` : `~${estSec}s`;
+
+      document.getElementById('origReadout').textContent = fmtMB(origMB);
+      document.getElementById('newReadout').textContent = fmtMB(newMB);
+      document.getElementById('savedReadout').textContent = fmtMB(savedMB);
+      document.getElementById('pctReadout').textContent = `✓ ~${pct}% smaller`;
+      document.getElementById('etaReadout').textContent = `Est. encode: ${etaStr} offline`;
+      document.getElementById('barFill').style.width = `${Math.max(8, Math.round(keepRatio * 100))}%`;
+    }
+
+    /* 6. FAQ ACCORDION (VAULT & PRIVACY FIRST!) */
+    const FAQS = [
+      {
+        q: "How does CapySafe keep my private photos safe?",
+        a: "Photos and videos hidden in CapySafe are saved as local files inside CapySafe's sandbox on your iPhone, encrypted by iOS Complete File Protection, excluded from iCloud backups, and opened only with Face ID. Nothing is ever uploaded to any server."
+      },
+      {
+        q: "Can I move 1,000+ photos into the Vault at once?",
+        a: "Yes. CapySafe supports unlimited bulk import with Year filters and Apple Photos' native Albums & People picker—so you can move an entire album or person's photos into your Vault in one go, with Safe Copy First."
+      },
+      {
+        q: "What happens if I uninstall CapySafe or switch iPhones?",
+        a: "Because CapySafe has zero cloud servers and excludes Vault files from iCloud backups for maximum privacy, your hidden files live strictly on your iPhone. Always open your Vault folders and tap Restore to send them back to Apple Photos before uninstalling."
+      },
+      {
+        q: "Does CapySafe also clean photos and shrink videos?",
+        a: "Yes — as built-in offline bonus tools, CapySafe can shrink large 4K videos by 65–85% (preserving HDR, date, GPS, Favorites & custom albums), separate IDs and receipts from junk screenshots, and pick your best open-eye selfie from bursts."
+      },
+      {
+        q: "Is CapySafe really free?",
+        a: "Yes — CapySafe is currently 100% free with zero ads and zero weekly subscription popups. It was built by an independent product designer who wanted a private, offline photo vault without cloud lock-in."
+      }
+    ];
+
+    let openFaqIndex = 0;
+    function toggleFaq(idx) {
+      openFaqIndex = (openFaqIndex === idx) ? -1 : idx;
+      renderFaqs();
+    }
+
+    function renderFaqs() {
+      const container = document.getElementById('faqList');
+      container.innerHTML = FAQS.map((item, idx) => {
+        const isOpen = idx === openFaqIndex;
+        return `
+          <div class="rounded-2xl transition-all duration-200 border ${isOpen ? 'bg-white border-[#E5E7EB] shadow-md' : 'bg-[#F7F8FA] border-[#ECEEF2]'}">
+            <button onclick="toggleFaq(${idx})" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left">
+              <div class="flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full shrink-0 transition-colors ${isOpen ? 'bg-[#10B981]' : 'bg-transparent'}"></span>
+                <span class="text-sm sm:text-base font-semibold text-[#0D0D0F]">${item.q}</span>
+              </div>
+              <span class="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-sm font-bold transition ${isOpen ? 'bg-[#0D0D0F] text-white' : 'bg-white text-[#0D0D0F] border border-[#E5E7EB]'}">
+                ${isOpen ? '−' : '+'}
+              </span>
+            </button>
+            ${isOpen ? `<div class="px-10 pb-5 text-xs sm:text-sm text-[#6B7280] leading-relaxed">${item.a}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    selectHeroSlide(0);
+    runVaultLoop();
+    setInterval(runVaultLoop, 6000);
+    runVisionLoop();
+    setInterval(runVisionLoop, 5600);
+    runShrinkLoop();
+    setInterval(runShrinkLoop, 6400);
+    updateCalc();
+    renderFaqs();
+  </script>
 </body>
 </html>
