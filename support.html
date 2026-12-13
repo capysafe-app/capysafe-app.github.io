@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Support — CapyVault</title>
+  <title>Support — CapySafe</title>
   <link rel="icon" type="image/png" href="./icon.png" />
   <link rel="apple-touch-icon" href="./icon.png" />
   <style>
@@ -101,14 +101,14 @@
 <body>
   <div class="container">
     <nav>
-      <a class="brand" href="./index.html"><img class="brand-icon" src="./icon.png" alt="CapyVault" style="object-fit:cover;" /> CapyVault</a>
+      <a class="brand" href="./index.html"><img class="brand-icon" src="./icon.png" alt="CapySafe" style="object-fit:cover;" /> CapySafe</a>
       <div class="nav-links">
         <a class="active" href="./support.html">Support</a>
         <a href="./privacy.html">Privacy Policy</a>
       </div>
     </nav>
 
-    <h1>CapyVault Support</h1>
+    <h1>CapySafe Support</h1>
     <p class="lead">Need help, have feedback, or want to request a feature? We're happy to help.</p>
 
     <div class="contact-card">
@@ -121,9 +121,9 @@
           <button type="button" class="pill" data-cat="ux">🎨 UX / Support Question</button>
         </div>
         <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" />
-        <textarea id="msgInput" placeholder="Tell us how we can help or what would make CapyVault better..." required minlength="3" maxlength="4000"></textarea>
+        <textarea id="msgInput" placeholder="Tell us how we can help or what would make CapySafe better..." required minlength="3" maxlength="4000"></textarea>
         <div class="btn-row">
-          <button type="submit" class="btn btn-primary" id="submitBtn">✈️ Send to CapyVault Team</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">✈️ Send to CapySafe Team</button>
         </div>
         <div id="formStatus" class="status-msg"></div>
       </form>
@@ -141,33 +141,33 @@
     <details>
       <summary>Why does iOS ask to "Delete" my photo when I hide it in the Private Vault?</summary>
       <p>
-        CapyVault always saves a full-quality private copy inside your encrypted Vault <strong>first</strong>. Afterward, iOS shows its standard system prompt ("Allow CapyVault to delete this photo?") solely to remove the public copy from Apple's Photos app. Your copy inside CapyVault remains safely stored.
+        CapySafe always saves a full-quality private copy inside your encrypted Vault <strong>first</strong>. Afterward, iOS shows its standard system prompt ("Allow CapySafe to delete this photo?") solely to remove the public copy from Apple's Photos app. Your copy inside CapySafe remains safely stored.
       </p>
     </details>
 
     <details>
-      <summary>What should I do with my Private Vault files before switching iPhones or uninstalling CapyVault?</summary>
+      <summary>What should I do with my Private Vault files before switching iPhones or uninstalling CapySafe?</summary>
       <p>
-        Because CapyVault operates 100% offline with zero cloud servers, your Vault items live strictly inside CapyVault on your iPhone. Before uninstalling the app or trading in your device, open each Vault folder, select your items, and tap <strong>Restore</strong> to send them back to Apple Photos.
+        Because CapySafe operates 100% offline with zero cloud servers, your Vault items live strictly inside CapySafe on your iPhone. Before uninstalling the app or trading in your device, open each Vault folder, select your items, and tap <strong>Restore</strong> to send them back to Apple Photos.
       </p>
     </details>
 
     <details>
       <summary>How does 4K Video Shrinking work?</summary>
       <p>
-        CapyVault re-encodes large 4K videos into high-efficiency 1080p or 720p HEVC right on your iPhone, saves the compact version to Apple Photos, and places the oversized original into your Trash Queue so you can review before deleting.
+        CapySafe re-encodes large 4K videos into high-efficiency 1080p or 720p HEVC right on your iPhone, saves the compact version to Apple Photos, and places the oversized original into your Trash Queue so you can review before deleting.
       </p>
     </details>
 
     <details>
       <summary>Are any of my photos or videos ever uploaded to the internet?</summary>
       <p>
-        Never. CapyVault works 100% offline—even in Airplane Mode. Zero photos, videos, or personal analytics ever leave your iPhone.
+        Never. CapySafe works 100% offline—even in Airplane Mode. Zero photos, videos, or personal analytics ever leave your iPhone.
       </p>
     </details>
 
     <footer>
-      <p>© 2026 CapyVault • <a href="./index.html">Home</a> • <a href="./privacy.html">Privacy Policy</a></p>
+      <p>© 2026 CapySafe • <a href="./index.html">Home</a> • <a href="./privacy.html">Privacy Policy</a></p>
     </footer>
   </div>
 
@@ -215,11 +215,11 @@
           .then(function (r) { return r.json().then(function (d) { return { ok: r.ok && d.ok !== false }; }); })
           .then(function (res) {
             submitBtn.disabled = false;
-            submitBtn.textContent = "✈️ Send to CapyVault Team";
+            submitBtn.textContent = "✈️ Send to CapySafe Team";
             if (res.ok) {
               msgInput.value = "";
               statusEl.className = "status-msg status-ok";
-              statusEl.textContent = "✓ Sent! Thank you — your note went straight to the CapyVault issue board.";
+              statusEl.textContent = "✓ Sent! Thank you — your note went straight to the CapySafe issue board.";
             } else {
               statusEl.className = "status-msg status-err";
               statusEl.textContent = "Couldn't send right now — please try again in a moment.";
@@ -227,7 +227,7 @@
           })
           .catch(function () {
             submitBtn.disabled = false;
-            submitBtn.textContent = "✈️ Send to CapyVault Team";
+            submitBtn.textContent = "✈️ Send to CapySafe Team";
             statusEl.className = "status-msg status-err";
             statusEl.textContent = "Network error — please check your connection and try again.";
           });
