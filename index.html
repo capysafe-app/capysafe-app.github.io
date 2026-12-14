@@ -172,12 +172,12 @@
       </div>
 
       <h1 class="text-4xl sm:text-6xl tracking-tight leading-[1.08] text-[#0D0D0F] mb-5">
-        <span class="font-normal">Keep Private Photos </span><span class="font-bold brand-text-gradient">Safe</span><br />
-        <span class="font-bold">Strictly On Your iPhone</span>
+        <span class="font-normal">A private </span><span class="font-bold brand-text-gradient">photo vault</span><br />
+        <span class="font-bold">for iPhone.</span>
       </h1>
 
-      <p class="text-sm sm:text-base text-[#6B7280] max-w-xl mx-auto leading-relaxed mb-7">
-        Lock personal photos, IDs, and private memories behind Face ID—completely separate from Apple Photos and iCloud. Plus built-in offline tools to organize your camera roll by month, sort IDs &amp; receipts, and shrink huge 4K videos.
+      <p class="text-sm sm:text-base text-[#6B7280] max-w-lg mx-auto leading-relaxed mb-7">
+        Lock photos and videos with Face ID. Your vault stays on your iPhone, with no account or cloud uploads.
       </p>
 
       <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
@@ -250,10 +250,10 @@
                 <div class="absolute bottom-4 inset-x-3 z-20 rounded-2xl bg-[#11131B]/95 backdrop-blur-md border border-[#10B981]/45 p-3 shadow-2xl text-left">
                   <div class="flex items-center justify-between text-[11px] font-bold text-white mb-1">
                     <span>🔓 Face ID Vault Unlocked</span>
-                    <span class="text-[#34D399]">0% Cloud</span>
+                    <span class="text-[#34D399]">Safe Copy First</span>
                   </div>
                   <div class="text-[10px] text-white/75">
-                    Local iOS-encrypted files • Invisible to Photos &amp; iCloud
+                    Saves a private copy first — you choose whether to remove the original
                   </div>
                 </div>
               </div>
@@ -333,78 +333,145 @@
        ========================================================= -->
   <section id="features" class="px-5 py-8">
     <div class="max-w-5xl mx-auto rounded-[32px] bg-[#F4F5F7] p-6 sm:p-10 border border-[#ECEEF2]">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-7">
         <div>
           <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#059669] mb-1">
             <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-ping"></span>
-            Privacy First • Built-In Extras
+            How Your Photos Stay Safe
           </div>
           <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0D0D0F]">
-            A Real Private Vault — Plus Smart Tools
+            The Vault You Download It For — Plus Tools You'll Keep Using
           </h2>
         </div>
-        <p class="text-xs sm:text-sm text-[#6B7280]">
-          Lock away private items first, then tidy the rest at your own pace
-        </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- ===============================================
-             CARD 1 (PRIMARY): FACE ID PRIVATE VAULT UNLOCK
-             =============================================== -->
-        <div class="rounded-3xl bg-white p-5 pb-0 border-2 border-[#10B981]/30 shadow-md flex flex-col justify-between overflow-hidden">
-          <div class="mb-5">
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#059669] mb-2">Primary • Face ID Vault</span>
-            <h3 class="text-base font-bold text-[#0D0D0F] mb-1">Lock 1,000+ Private Photos</h3>
-            <p class="text-xs text-[#6B7280] leading-relaxed">
-              Bulk-import straight from Albums or People picker. Stored locally with iOS encryption—invisible to Photos, Widgets &amp; iCloud.
-            </p>
-          </div>
-          <div class="mx-auto w-[224px] rounded-t-[28px] bg-[#0B0C10] p-1.5 pb-0 shadow-lg border-t border-x border-[#272732]">
-            <div class="relative w-full h-[285px] rounded-t-[22px] overflow-hidden bg-[#090A0F]">
-              <img id="vaultBgImg" src="./screen_vault.jpg?v=2" alt="CapySafe Private Local Vault" class="w-full h-full object-cover object-top block transition-all duration-700 blur-md scale-105" />
+      <!-- ===============================================
+           FLAGSHIP FULL-WIDTH CARD: PRIVATE VAULT SEQUENCE
+           =============================================== -->
+      <div class="rounded-3xl bg-white p-6 sm:p-8 pb-0 border-2 border-[#10B981]/30 shadow-md mb-5 overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <!-- Left: Exact 3-Step Flow + Honest Phone-Switch / Uninstall Note -->
+          <div class="lg:col-span-7 pb-6 sm:pb-8 space-y-5">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#059669] mb-2">Primary • Face ID Private Vault</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-[#0D0D0F] mb-2">
+                Nothing disappears without your say-so
+              </h3>
+              <p class="text-xs sm:text-sm text-[#6B7280] leading-relaxed">
+                Move 1 photo or 1,000+ at once from Albums or People. CapySafe always saves your encrypted copy first, then lets you decide what happens to the original in Apple Photos.
+              </p>
+            </div>
 
-              <div id="vaultLockOverlay" class="absolute inset-0 z-20 bg-[#090A0F]/65 backdrop-blur-md flex flex-col items-center justify-center p-4 text-center transition-all duration-700 opacity-100">
-                <div id="faceIdBox" class="w-16 h-16 rounded-2xl bg-white/10 border border-white/25 flex items-center justify-center mb-3 relative transition-all duration-500">
-                  <svg id="faceIdSvg" class="w-9 h-9 text-white transition-all duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M7 3H5a2 2 0 0 0-2 2v2" />
-                    <path d="M17 3h2a2 2 0 0 1 2 2v2" />
-                    <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
-                    <path d="M17 21h2a2 2 0 0 0 2-2v-2" />
-                    <path d="M9 9v1" />
-                    <path d="M15 9v1" />
-                    <path d="M12 9v3.5a1 1 0 0 1-1 1" />
-                    <path d="M9.5 15.5a3.5 3.5 0 0 0 5 0" />
-                  </svg>
-                  <svg id="faceIdCheck" class="hidden w-9 h-9 text-[#34D399]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
+            <!-- Live-Synced 3-Step Sequence -->
+            <div class="space-y-2.5">
+              <div id="vaultStepRow1" class="flex items-start gap-3 p-3 rounded-2xl border border-[#ECEEF2] bg-[#F7F8FA] transition-all duration-300">
+                <span class="w-6 h-6 rounded-full bg-[#0D0D0F] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <div>
+                  <div class="text-xs sm:text-sm font-bold text-[#0D0D0F]">Import from Albums, Year, or People</div>
+                  <div class="text-xs text-[#6B7280]">Select a single photo or bulk-import 1,000+ photos and videos in one go.</div>
                 </div>
-                <div id="vaultLockTitle" class="text-xs font-bold text-white mb-0.5">Private Vault Locked</div>
-                <div id="vaultLockSub" class="text-[10px] text-white/70">Scanning Face ID…</div>
               </div>
 
-              <div id="vaultUnlockedPill" class="absolute bottom-2.5 inset-x-2.5 z-30 rounded-xl bg-[#059669]/95 text-white px-2.5 py-1.5 text-[10px] font-bold flex items-center justify-between shadow-lg transition-all duration-500 translate-y-8 opacity-0">
-                <span>🔓 Vault Unlocked</span>
-                <span class="bg-white/20 px-1.5 py-0.5 rounded-md">0% Cloud</span>
+              <div id="vaultStepRow2" class="flex items-start gap-3 p-3 rounded-2xl border border-[#ECEEF2] bg-[#F7F8FA] transition-all duration-300">
+                <span class="w-6 h-6 rounded-full bg-[#059669] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <div>
+                  <div class="text-xs sm:text-sm font-bold text-[#0D0D0F]">Private copy saved inside your Vault first</div>
+                  <div class="text-xs text-[#6B7280]">Stored locally inside CapySafe with iOS Complete File Protection and locked behind Face ID.</div>
+                </div>
+              </div>
+
+              <div id="vaultStepRow3" class="flex items-start gap-3 p-3 rounded-2xl border border-[#ECEEF2] bg-[#F7F8FA] transition-all duration-300">
+                <span class="w-6 h-6 rounded-full bg-[#0EA5E9] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <div>
+                  <div class="text-xs sm:text-sm font-bold text-[#0D0D0F]">You choose whether to remove the original</div>
+                  <div class="text-xs text-[#6B7280]">Keep both copies, or let iOS remove the original from Apple Photos (recoverable in Recently Deleted for 30 days).</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Plain-English Honesty Note: Deleting App / Switching Phones -->
+            <div class="rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] px-4 py-3 text-xs text-[#78350F] leading-relaxed">
+              <strong class="font-semibold text-[#92400E]">Switching iPhones or deleting the app?</strong> Because CapySafe never uploads your vault to our servers or iCloud, your hidden files live strictly on this phone. Open any Vault folder and tap <strong>Restore</strong> to send photos back to Apple Photos before uninstalling or upgrading.
+            </div>
+          </div>
+
+          <!-- Right: Larger Animated iPhone Showing Full Sequence (Import -> Safe Copy -> Remove Choice -> Unlocked Vault) -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="w-[252px] sm:w-[268px] rounded-t-[34px] bg-[#0B0C10] p-2 pb-0 shadow-2xl border-t-2 border-x-2 border-[#272732]">
+              <div class="relative w-full h-[360px] rounded-t-[26px] overflow-hidden bg-[#090A0F]">
+                <img id="vaultBgImg" src="./screen_vault.jpg?v=2" alt="CapySafe Private Local Vault" class="w-full h-full object-cover object-top block transition-all duration-700 blur-md scale-105" />
+
+                <!-- Step 1 & 2 & 3 Interactive Sequence Overlay -->
+                <div id="vaultLockOverlay" class="absolute inset-0 z-20 bg-[#090A0F]/82 backdrop-blur-md flex flex-col items-center justify-center p-4 text-center transition-all duration-500 opacity-100">
+                  <!-- Step Pill -->
+                  <div id="vaultStepBadge" class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold text-[#38BDF8] mb-3">
+                    Step 1 of 3 • Importing
+                  </div>
+
+                  <!-- Visual State Box -->
+                  <div id="faceIdBox" class="w-16 h-16 rounded-2xl bg-white/10 border border-white/25 flex items-center justify-center mb-3 relative transition-all duration-400">
+                    <!-- Import Icon -->
+                    <svg id="vaultImportSvg" class="w-8 h-8 text-[#38BDF8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <!-- Verified Checkmark -->
+                    <svg id="faceIdCheck" class="hidden w-9 h-9 text-[#34D399]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <!-- Face ID Icon -->
+                    <svg id="faceIdSvg" class="hidden w-9 h-9 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 3H5a2 2 0 0 0-2 2v2" />
+                      <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+                      <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+                      <path d="M17 21h2a2 2 0 0 0 2-2v-2" />
+                      <path d="M9 9v1" />
+                      <path d="M15 9v1" />
+                      <path d="M12 9v3.5a1 1 0 0 1-1 1" />
+                      <path d="M9.5 15.5a3.5 3.5 0 0 0 5 0" />
+                    </svg>
+                  </div>
+
+                  <div id="vaultLockTitle" class="text-xs font-bold text-white mb-1">Importing 28 Photos…</div>
+                  <div id="vaultLockSub" class="text-[10px] text-white/75 leading-snug max-w-[195px]">Saving encrypted copies inside CapySafe first</div>
+
+                  <!-- Simulated iOS Choice Buttons (shown on Step 3) -->
+                  <div id="vaultChoiceRow" class="hidden mt-3.5 w-full space-y-1.5">
+                    <div class="grid grid-cols-2 gap-1.5">
+                      <div class="py-1.5 px-2 rounded-lg bg-white/10 text-[10px] font-semibold text-white/80">Keep Both</div>
+                      <div class="py-1.5 px-2 rounded-lg bg-[#F43F5E] text-[10px] font-bold text-white shadow">Remove Original</div>
+                    </div>
+                    <div class="text-[9px] text-white/60">Originals stay in Recently Deleted for 30 days</div>
+                  </div>
+                </div>
+
+                <!-- Unlocked Badge (appears when Vault reveals) -->
+                <div id="vaultUnlockedPill" class="absolute bottom-2.5 inset-x-2.5 z-30 rounded-xl bg-[#059669]/95 text-white px-2.5 py-1.5 text-[10px] font-bold flex items-center justify-between shadow-lg transition-all duration-500 translate-y-8 opacity-0">
+                  <span>🔓 Face ID Unlocked</span>
+                  <span class="bg-white/20 px-1.5 py-0.5 rounded-md">Safe Copy First</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- ===============================================
-             CARD 2: SMART PHOTO ORGANIZATION
-             =============================================== -->
+      <!-- ===============================================
+           2 SMALLER CARDS BELOW: ORGANIZE & VIDEO SHRINKER
+           =============================================== -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- CARD 2: SMART PHOTO ORGANIZATION -->
         <div class="rounded-3xl bg-white p-5 pb-0 border border-[#ECEEF2] shadow-sm flex flex-col justify-between overflow-hidden">
           <div class="mb-5">
             <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F0F9FF] text-[#0EA5E9] mb-2">Smart Organization</span>
             <h3 class="text-base font-bold text-[#0D0D0F] mb-1">Auto-Sort IDs, Receipts &amp; Clutter</h3>
             <p class="text-xs text-[#6B7280] leading-relaxed">
-              On-device Vision organizes your camera roll into 6 smart buckets—keeping passports, IDs, and receipts safe while surfacing throwaway screenshots.
+              Separates passports, IDs, receipts, and notes from throwaway screenshots on-device—so important docs stay safe while clutter is easy to clear.
             </p>
           </div>
           <div class="mx-auto w-[224px] rounded-t-[28px] bg-[#0B0C10] p-1.5 pb-0 shadow-lg border-t border-x border-[#272732]">
-            <div class="relative w-full h-[285px] rounded-t-[22px] overflow-hidden bg-[#090A0F]">
+            <div class="relative w-full h-[265px] rounded-t-[22px] overflow-hidden bg-[#090A0F]">
               <img src="./screen_screenshots.jpg" alt="CapySafe Screenshots Organizer" class="w-full h-full object-cover object-top block" />
               <div id="visionScanLine" class="scan-line z-20"></div>
 
@@ -425,19 +492,17 @@
           </div>
         </div>
 
-        <!-- ===============================================
-             CARD 3 (BONUS): 4K VIDEO SHRINKER IN ACTION
-             =============================================== -->
+        <!-- CARD 3: TANGIBLE OUTCOME VIDEO SHRINKER -->
         <div class="rounded-3xl bg-white p-5 pb-0 border border-[#ECEEF2] shadow-sm flex flex-col justify-between overflow-hidden">
           <div class="mb-5">
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FFF1F2] text-[#F43F5E] mb-2">Bonus • Hardware HEVC</span>
-            <h3 class="text-base font-bold text-[#0D0D0F] mb-1">Shrink Huge 4K Videos Offline</h3>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FFF1F2] text-[#F43F5E] mb-2">1.84 GB → 380 MB Offline</span>
+            <h3 class="text-base font-bold text-[#0D0D0F] mb-1">Shrink Huge 4K Videos Without Deleting</h3>
             <p class="text-xs text-[#6B7280] leading-relaxed">
-              Running low on iPhone storage? Compress big videos by 65–85% right on your chip while keeping HDR, GPS, Favorites &amp; albums.
+              Cut oversized videos by 65–85% right on your iPhone while keeping HDR brightness, original date, GPS location, Favorites, and custom albums.
             </p>
           </div>
           <div class="mx-auto w-[224px] rounded-t-[28px] bg-[#0B0C10] p-1.5 pb-0 shadow-lg border-t border-x border-[#272732]">
-            <div class="relative w-full h-[285px] rounded-t-[22px] overflow-hidden bg-[#090A0F]">
+            <div class="relative w-full h-[265px] rounded-t-[22px] overflow-hidden bg-[#090A0F]">
               <img src="./screen_videos.jpg" alt="CapySafe Large Videos" class="w-full h-full object-cover object-top block" />
 
               <div id="shrinkTapDot" class="hidden absolute left-[34%] top-[44%] w-9 h-9 -ml-4 -mt-4 rounded-full border-2 border-[#F43F5E] bg-[#F43F5E]/25 z-30 pointer-events-none"></div>
@@ -826,47 +891,79 @@
       }, 4500);
     }
 
-    /* 2. ANIMATED DEMO 1 — FACE ID PRIVATE VAULT UNLOCK */
+    /* 2. ANIMATED DEMO 1 — FULL VAULT SEQUENCE (IMPORT -> SAFE COPY -> REMOVE CHOICE -> UNLOCKED VAULT) */
+    function highlightVaultStep(stepNum) {
+      for (let s = 1; s <= 3; s++) {
+        const row = document.getElementById('vaultStepRow' + s);
+        if (!row) continue;
+        if (s === stepNum) {
+          row.className = 'flex items-start gap-3 p-3 rounded-2xl border border-[#10B981]/50 bg-[#ECFDF5]/60 shadow-sm transition-all duration-300';
+        } else {
+          row.className = 'flex items-start gap-3 p-3 rounded-2xl border border-[#ECEEF2] bg-[#F7F8FA] transition-all duration-300';
+        }
+      }
+    }
+
     function runVaultLoop() {
       const bg = document.getElementById('vaultBgImg');
       const overlay = document.getElementById('vaultLockOverlay');
+      const badge = document.getElementById('vaultStepBadge');
       const box = document.getElementById('faceIdBox');
+      const importSvg = document.getElementById('vaultImportSvg');
       const faceSvg = document.getElementById('faceIdSvg');
       const checkSvg = document.getElementById('faceIdCheck');
       const title = document.getElementById('vaultLockTitle');
       const sub = document.getElementById('vaultLockSub');
+      const choiceRow = document.getElementById('vaultChoiceRow');
       const pill = document.getElementById('vaultUnlockedPill');
 
+      // Step 1: Importing from Albums/People
+      highlightVaultStep(1);
       bg.classList.add('blur-md', 'scale-105');
       overlay.classList.remove('opacity-0', 'pointer-events-none');
-      box.className = 'w-16 h-16 rounded-2xl bg-white/10 border border-white/25 flex items-center justify-center mb-3 relative transition-all duration-500';
-      faceSvg.classList.remove('hidden', 'text-[#38BDF8]');
-      faceSvg.classList.add('text-white');
+      badge.textContent = 'Step 1 of 3 • Importing';
+      badge.className = 'px-2.5 py-0.5 rounded-full bg-[#0EA5E9]/20 border border-[#38BDF8]/40 text-[10px] font-bold text-[#38BDF8] mb-3';
+      box.className = 'w-16 h-16 rounded-2xl bg-[#0EA5E9]/15 border-2 border-[#38BDF8] flex items-center justify-center mb-3 relative transition-all duration-400';
+      importSvg.classList.remove('hidden');
+      faceSvg.classList.add('hidden');
       checkSvg.classList.add('hidden');
-      title.textContent = 'Private Vault Locked';
-      sub.textContent = 'Tap to unlock with Face ID';
+      choiceRow.classList.add('hidden');
+      title.textContent = 'Importing 28 Photos…';
+      sub.textContent = 'Selected from Albums & People picker';
       pill.classList.add('translate-y-8', 'opacity-0');
 
+      // Step 2: Private Copy Saved First
       setTimeout(() => {
-        box.className = 'w-16 h-16 rounded-2xl bg-[#0EA5E9]/20 border-2 border-[#38BDF8] flex items-center justify-center mb-3 relative scale-105 transition-all duration-400';
-        faceSvg.classList.remove('text-white');
-        faceSvg.classList.add('text-[#38BDF8]');
-        sub.textContent = 'Scanning Face ID…';
-      }, 900);
-
-      setTimeout(() => {
-        box.className = 'w-16 h-16 rounded-2xl bg-[#10B981]/25 border-2 border-[#34D399] flex items-center justify-center mb-3 relative scale-100 transition-all duration-300';
-        faceSvg.classList.add('hidden');
+        highlightVaultStep(2);
+        badge.textContent = 'Step 2 of 3 • Safe Copy Saved';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-[#10B981]/20 border border-[#34D399]/40 text-[10px] font-bold text-[#34D399] mb-3';
+        box.className = 'w-16 h-16 rounded-2xl bg-[#10B981]/25 border-2 border-[#34D399] flex items-center justify-center mb-3 relative scale-105 transition-all duration-400';
+        importSvg.classList.add('hidden');
         checkSvg.classList.remove('hidden');
-        title.textContent = 'Face ID Verified';
-        sub.textContent = 'Opening Local Vault…';
-      }, 1900);
+        title.textContent = 'Private Copy Saved ✓';
+        sub.textContent = 'Encrypted locally inside CapySafe';
+      }, 1700);
 
+      // Step 3: User Chooses Whether to Remove Original
       setTimeout(() => {
+        highlightVaultStep(3);
+        badge.textContent = 'Step 3 of 3 • Your Choice';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-[#F43F5E]/20 border border-[#F43F5E]/40 text-[10px] font-bold text-[#FB7185] mb-3';
+        box.className = 'w-14 h-14 rounded-2xl bg-white/10 border border-white/25 flex items-center justify-center mb-2.5 relative transition-all duration-300';
+        checkSvg.classList.add('hidden');
+        faceSvg.classList.remove('hidden');
+        title.textContent = 'Remove from Apple Photos?';
+        sub.textContent = 'Your private copy in CapySafe is untouched';
+        choiceRow.classList.remove('hidden');
+      }, 3400);
+
+      // Step 4: Reveal Real Unlocked Vault Screen
+      setTimeout(() => {
+        highlightVaultStep(0);
         overlay.classList.add('opacity-0', 'pointer-events-none');
         bg.classList.remove('blur-md', 'scale-105');
         pill.classList.remove('translate-y-8', 'opacity-0');
-      }, 2600);
+      }, 5400);
     }
 
     /* 3. ANIMATED DEMO 2 — SMART IDs & DOCS SCANNER */
@@ -1029,7 +1126,7 @@
 
     selectHeroSlide(0);
     runVaultLoop();
-    setInterval(runVaultLoop, 6000);
+    setInterval(runVaultLoop, 8600);
     runVisionLoop();
     setInterval(runVisionLoop, 5600);
     runShrinkLoop();
