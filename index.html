@@ -236,7 +236,7 @@
       </div>
 
       <h1 class="text-4xl sm:text-6xl tracking-tight leading-[1.08] text-[#0D0D0F] mb-5">
-        <span data-i18n="heroH1a" class="font-normal">A private </span><span data-i18n="heroH1b" class="font-bold brand-text-gradient">photo vault</span><br />
+        <span data-i18n="heroH1a" class="font-normal">A private </span><span data-i18n="heroH1b" class="font-bold brand-text-gradient">photo vault</span><br id="heroH1Br" />
         <span data-i18n="heroH1c" class="font-bold">for iPhone.</span>
       </h1>
 
@@ -1245,6 +1245,12 @@
         const val = t(key);
         if (val) el.textContent = val;
       });
+
+      const h1Br = document.getElementById("heroH1Br");
+      if (h1Br) {
+        const cText = (t("heroH1c") || "").trim();
+        h1Br.style.display = (!cText || cText === "。" || cText === ".") ? "none" : "";
+      }
 
       updateLocalizedScreens(code);
 
