@@ -108,7 +108,8 @@
       <h2>3. Face ID &amp; Private Local Vault</h2>
       <ul>
         <li><strong>Biometric Authentication:</strong> Unlocking the Private Vault uses Apple's official <code>LocalAuthentication</code> framework (Face ID). CapySafe never accesses, reads, or stores raw biometric or facial data—authentication is handled entirely by your iPhone's Secure Enclave.</li>
-        <li><strong>Local Sandboxed Storage:</strong> Files hidden inside CapySafe's Private Vault are stored strictly inside the app's encrypted, file-protected local sandbox on your iPhone (with iOS Complete File Protection) and excluded from external backups. Because no cloud copy exists, please restore hidden items back to Apple Photos before uninstalling CapySafe.</li>
+        <li><strong>Local Sandboxed Storage:</strong> Files hidden inside CapySafe's Private Vault are stored strictly inside the app's encrypted, file-protected local sandbox on your iPhone (with iOS Complete File Protection). By default they are excluded from iCloud and computer backups, so no copy exists anywhere else; please restore hidden items back to Apple Photos before uninstalling CapySafe or switching phones.</li>
+        <li><strong>Optional iPhone Backups:</strong> If you turn on "Include Vault in iPhone Backups," your Vault is included in your iPhone's own encrypted iCloud or computer backup (managed by Apple under your Apple Account) so it can move to a new iPhone. CapySafe never receives, sees, or uploads these files, and you can turn this off at any time.</li>
         <li><strong>Memory Backup Question:</strong> If you set a personal recovery answer, only a one-way cryptographic SHA-256 hash is saved locally on your device.</li>
       </ul>
     </div>
