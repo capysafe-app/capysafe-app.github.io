@@ -271,13 +271,13 @@
           <div class="flex items-center gap-2.5 mb-2.5">
             <img src="./icon.png?v=2" alt="CapySafe Icon" class="w-9 h-9 rounded-[10px] object-cover shadow-sm" />
             <div>
-              <div class="text-xs font-bold text-[#0D0D0F]">Face ID Private Vault</div>
-              <div class="text-xs text-[#059669] font-semibold">Bulk Import 1,000+ Photos</div>
+              <div data-i18n="floatVaultTitle" class="text-xs font-bold text-[#0D0D0F]">Face ID Private Vault</div>
+              <div data-i18n="floatVaultSub" class="text-xs text-[#059669] font-semibold">Bulk Import 1,000+ Photos</div>
             </div>
           </div>
           <div class="flex items-center justify-between pt-2 border-t border-[#F1F3F5] text-xs">
-            <span class="text-[#6B7280]">iOS Encrypted Files</span>
-            <span class="font-bold text-[#059669]">0% Cloud</span>
+            <span data-i18n="floatVaultLeft" class="text-[#6B7280]">iOS Encrypted Files</span>
+            <span data-i18n="floatZeroCloud" class="font-bold text-[#059669]">0% Cloud</span>
           </div>
         </div>
 
@@ -286,13 +286,13 @@
           <div class="flex items-center gap-2.5 mb-2.5">
             <img src="./capy_detective_180.png" alt="Organize Capy" class="w-10 h-10 rounded-xl bg-[#F0F9FF] p-1 object-contain" />
             <div>
-              <div class="text-xs font-bold text-[#0D0D0F]">Smart Organization</div>
-              <div class="text-xs text-[#0EA5E9] font-semibold">IDs, Months &amp; Best Shots</div>
+              <div data-i18n="floatOrgTitle" class="text-xs font-bold text-[#0D0D0F]">Smart Organization</div>
+              <div data-i18n="floatOrgSub" class="text-xs text-[#0EA5E9] font-semibold">IDs, Months &amp; Best Shots</div>
             </div>
           </div>
           <div class="flex items-center justify-between pt-2 border-t border-[#F1F3F5] text-xs">
-            <span class="text-[#6B7280]">6 Smart Categories</span>
-            <span class="font-bold text-[#A855F7]">100% On-Device</span>
+            <span data-i18n="floatOrgLeft" class="text-[#6B7280]">6 Smart Categories</span>
+            <span data-i18n="floatOnDevice100" class="font-bold text-[#A855F7]">100% On-Device</span>
           </div>
         </div>
 
@@ -310,13 +310,13 @@
             <div class="relative w-full aspect-[9/16.2] bg-[#090A0F] overflow-hidden">
               <!-- Slide 0 (PRIMARY): Private Face ID Vault -->
               <div id="heroSlide0" class="hero-slide absolute inset-0 transition-all duration-700 opacity-100 scale-100">
-                <img src="./screen_vault.jpg?v=2" alt="CapySafe Private Local Vault" class="w-full h-full object-cover object-top ken-burns" />
+                <img data-screen="vault" src="./screen_vault.jpg?v=3" alt="CapySafe Private Local Vault" class="w-full h-full object-cover object-top ken-burns" />
                 <div class="absolute bottom-4 inset-x-3 z-20 rounded-2xl bg-[#11131B]/95 backdrop-blur-md border border-[#10B981]/45 p-3 shadow-2xl text-left">
-                  <div class="flex items-center justify-between text-[11px] font-bold text-white mb-1">
-                    <span>🔓 Face ID Vault Unlocked</span>
-                    <span class="text-[#34D399]">Safe Copy First</span>
+                  <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-white mb-1">
+                    <span data-i18n="demoUnlocked">🔓 Face ID Vault Unlocked</span>
+                    <span data-i18n="demoSafeFirst" class="text-[#34D399] shrink-0">Safe Copy First</span>
                   </div>
-                  <div class="text-[10px] text-white/75">
+                  <div data-i18n="heroSlide0Sub" class="text-[10px] text-white/75">
                     Saves a private copy first — you choose whether to remove the original
                   </div>
                 </div>
@@ -324,20 +324,20 @@
 
               <!-- Slide 1: Protect IDs & Passports -->
               <div id="heroSlide1" class="hero-slide absolute inset-0 transition-all duration-700 opacity-0 scale-105 pointer-events-none">
-                <img src="./screen_screenshots.jpg" alt="CapySafe Smart ID & Document Organizer" class="w-full h-full object-cover object-top ken-burns" />
+                <img data-screen="screenshots" src="./screen_screenshots.jpg?v=3" alt="CapySafe Smart ID & Document Organizer" class="w-full h-full object-cover object-top ken-burns" />
                 <div class="scan-line"></div>
-                <div class="absolute bottom-4 inset-x-3 z-20 rounded-2xl bg-[#11131B]/95 backdrop-blur-md border border-[#0EA5E9]/45 px-3 py-2.5 flex items-center justify-between shadow-2xl">
-                  <span class="text-[11px] font-semibold text-white">🛡 Find &amp; Lock Passports &amp; IDs</span>
-                  <span class="text-[10px] font-bold text-[#38BDF8]">On-Device</span>
+                <div class="absolute bottom-4 inset-x-3 z-20 rounded-2xl bg-[#11131B]/95 backdrop-blur-md border border-[#0EA5E9]/45 px-3 py-2.5 flex items-center justify-between gap-2 shadow-2xl">
+                  <span data-i18n="heroSlide1Title" class="text-[11px] font-semibold text-white">🛡 Find &amp; Lock Passports &amp; IDs</span>
+                  <span data-i18n="onDeviceShort" class="text-[10px] font-bold text-[#38BDF8] shrink-0">● On-Device</span>
                 </div>
               </div>
 
               <!-- Slide 2: Bonus — 4K Video Shrinker -->
               <div id="heroSlide2" class="hero-slide absolute inset-0 transition-all duration-700 opacity-0 scale-105 pointer-events-none">
-                <img src="./screen_videos.jpg" alt="CapySafe 4K Video Shrinker" class="w-full h-full object-cover object-top ken-burns" />
+                <img data-screen="videos" src="./screen_videos.jpg?v=3" alt="CapySafe 4K Video Shrinker" class="w-full h-full object-cover object-top ken-burns" />
                 <div class="absolute bottom-4 inset-x-3 z-20 rounded-2xl bg-[#11131B]/95 backdrop-blur-md border border-[#F43F5E]/40 p-3 shadow-2xl text-left">
                   <div class="flex items-center justify-between text-[11px] font-bold text-white mb-1.5">
-                    <span>Bonus: 4K → 1080p HEVC</span>
+                    <span data-i18n="heroSlide2Title">Bonus: 4K → 1080p HEVC</span>
                     <span class="text-[#34D399]">-79%</span>
                   </div>
                   <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden mb-1.5">
@@ -345,24 +345,24 @@
                   </div>
                   <div class="flex justify-between text-[10px] text-white/70">
                     <span>1.84 GB → 380 MB</span>
-                    <span>HDR &amp; Albums Kept ✓</span>
+                    <span data-i18n="heroSlide2Kept">HDR &amp; Albums Kept ✓</span>
                   </div>
                 </div>
               </div>
 
               <!-- Slide 3: Bonus — Smart Clean Dashboard -->
               <div id="heroSlide3" class="hero-slide absolute inset-0 transition-all duration-700 opacity-0 scale-105 pointer-events-none">
-                <img src="./screen_home.jpg" alt="CapySafe Clean Dashboard" class="w-full h-full object-cover object-top ken-burns" />
+                <img data-screen="home" src="./screen_home.jpg?v=3" alt="CapySafe Clean Dashboard" class="w-full h-full object-cover object-top ken-burns" />
                 <div class="absolute top-0 inset-x-0 h-[38px] bg-[#090A0F] px-3.5 flex items-center justify-between z-20">
                   <div class="flex items-center gap-2">
                     <img src="./icon.png?v=2" alt="CapySafe" class="w-6 h-6 rounded-[7px] object-cover" />
                     <span class="text-white font-bold text-sm tracking-tight">CapySafe</span>
                   </div>
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#064E3B]/70 border border-[#10B981]/30 text-[10px] font-semibold text-[#34D399]">● On-Device</span>
+                  <span data-i18n="onDeviceShort" class="px-2.5 py-0.5 rounded-full bg-[#064E3B]/70 border border-[#10B981]/30 text-[10px] font-semibold text-[#34D399]">● On-Device</span>
                 </div>
-                <div class="absolute bottom-14 inset-x-3 z-20 rounded-2xl bg-[#11131B]/95 backdrop-blur-md border border-white/15 px-3 py-2 flex items-center justify-between shadow-xl">
-                  <span class="text-[11px] font-semibold text-white">Bonus: Tidy Your Camera Roll</span>
-                  <span class="text-[10px] font-bold text-[#F43F5E]">14.8 GB Freeable</span>
+                <div class="absolute bottom-14 inset-x-3 z-20 rounded-2xl bg-[#11131B]/95 backdrop-blur-md border border-white/15 px-3 py-2 flex items-center justify-between gap-2 shadow-xl">
+                  <span data-i18n="heroSlide3Title" class="text-[11px] font-semibold text-white">Bonus: Tidy Your Camera Roll</span>
+                  <span data-i18n="heroSlide3Freeable" class="text-[10px] font-bold text-[#F43F5E] shrink-0">14.8 GB Freeable</span>
                 </div>
               </div>
             </div>
@@ -431,7 +431,7 @@
           <div class="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 lg:self-end flex justify-center">
             <div class="w-[252px] sm:w-[268px] rounded-[34px] lg:rounded-b-none bg-[#0B0C10] p-2 lg:pb-0 shadow-2xl border-2 lg:border-b-0 border-[#272732]">
               <div class="relative w-full h-[350px] lg:h-[365px] rounded-[26px] lg:rounded-b-none overflow-hidden bg-[#090A0F]">
-                <img id="vaultBgImg" src="./screen_vault.jpg?v=2" alt="CapySafe Private Local Vault" class="w-full h-full object-cover object-top block transition-all duration-700 blur-md scale-105" />
+                <img id="vaultBgImg" data-screen="vault" src="./screen_vault.jpg?v=3" alt="CapySafe Private Local Vault" class="w-full h-full object-cover object-top block transition-all duration-700 blur-md scale-105" />
 
                 <!-- Interactive Sequence Overlay -->
                 <div id="vaultLockOverlay" class="absolute inset-0 z-20 bg-[#090A0F]/82 backdrop-blur-md flex flex-col items-center justify-center p-4 text-center transition-all duration-500 opacity-100">
@@ -523,7 +523,7 @@
         <!-- CARD 2: SMART PHOTO ORGANIZATION -->
         <div class="rounded-3xl bg-white p-5 pb-0 border border-[#ECEEF2] shadow-sm flex flex-col justify-between overflow-hidden">
           <div class="mb-5">
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F0F9FF] text-[#0EA5E9] mb-2">Smart Organization</span>
+            <span data-i18n="orgCardBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F0F9FF] text-[#0EA5E9] mb-2">Smart Organization</span>
             <h3 class="text-base font-bold text-[#0D0D0F] mb-1"><span data-i18n="orgCardTitle">Auto-Sort IDs, Receipts &amp; Clutter</span></h3>
             <p class="text-xs text-[#6B7280] leading-relaxed">
               <span data-i18n="orgCardDesc">Separates passports, IDs, receipts, and notes from throwaway screenshots on-device—so important docs stay safe while clutter is easy to clear.</span>
@@ -531,20 +531,20 @@
           </div>
           <div class="mx-auto w-[224px] rounded-t-[28px] bg-[#0B0C10] p-1.5 pb-0 shadow-lg border-t border-x border-[#272732]">
             <div class="relative w-full h-[265px] rounded-t-[22px] overflow-hidden bg-[#090A0F]">
-              <img src="./screen_screenshots.jpg" alt="CapySafe Screenshots Organizer" class="w-full h-full object-cover object-top block" />
+              <img data-screen="screenshots" src="./screen_screenshots.jpg?v=3" alt="CapySafe Screenshots Organizer" class="w-full h-full object-cover object-top block" />
               <div id="visionScanLine" class="scan-line z-20"></div>
 
-              <div id="tagId" class="absolute top-12 left-2.5 z-20 px-2.5 py-1 rounded-full bg-[#059669]/95 text-white text-[10px] font-bold shadow-lg flex items-center gap-1 transition-all duration-400 scale-75 opacity-0">
-                <span>🛡</span> Passport · Protected
+              <div id="tagId" data-i18n="tagPassport" class="absolute top-12 left-2.5 z-20 px-2.5 py-1 rounded-full bg-[#059669]/95 text-white text-[10px] font-bold shadow-lg flex items-center gap-1 transition-all duration-400 scale-75 opacity-0">
+                🛡 Passport · Protected
               </div>
-              <div id="tagReceipt" class="absolute top-24 right-2.5 z-20 px-2.5 py-1 rounded-full bg-[#0EA5E9]/95 text-white text-[10px] font-bold shadow-lg flex items-center gap-1 transition-all duration-400 scale-75 opacity-0">
-                <span>🧾</span> Receipt · Kept
+              <div id="tagReceipt" data-i18n="tagReceipt" class="absolute top-24 right-2.5 z-20 px-2.5 py-1 rounded-full bg-[#0EA5E9]/95 text-white text-[10px] font-bold shadow-lg flex items-center gap-1 transition-all duration-400 scale-75 opacity-0">
+                🧾 Receipt · Kept
               </div>
-              <div id="tagClutter" class="absolute bottom-14 left-2.5 right-2.5 z-20 rounded-xl bg-[#0F111A]/95 backdrop-blur-md border border-[#F43F5E]/40 px-2.5 py-2 text-[10px] text-white flex items-center justify-between shadow-xl transition-all duration-400 translate-y-4 opacity-0">
-                <span class="font-semibold">🗑 48 Old Screenshots</span>
-                <span class="text-[#F43F5E] font-bold">1.2 GB Ready</span>
+              <div id="tagClutter" class="absolute bottom-14 left-2.5 right-2.5 z-20 rounded-xl bg-[#0F111A]/95 backdrop-blur-md border border-[#F43F5E]/40 px-2.5 py-2 text-[10px] text-white flex items-center justify-between gap-2 shadow-xl transition-all duration-400 translate-y-4 opacity-0">
+                <span data-i18n="tagOldShots" class="font-semibold">🗑 48 Old Screenshots</span>
+                <span data-i18n="tagReadyGB" class="text-[#F43F5E] font-bold shrink-0">1.2 GB Ready</span>
               </div>
-              <div id="visionDonePill" class="absolute bottom-2.5 inset-x-2.5 z-30 rounded-xl bg-[#0EA5E9] text-white px-2.5 py-1.5 text-[10px] font-bold text-center shadow-lg transition-all duration-400 translate-y-8 opacity-0">
+              <div id="visionDonePill" data-i18n="tagDocsSafe" class="absolute bottom-2.5 inset-x-2.5 z-30 rounded-xl bg-[#0EA5E9] text-white px-2.5 py-1.5 text-[10px] font-bold text-center shadow-lg transition-all duration-400 translate-y-8 opacity-0">
                 ✓ Sensitive Docs Safe to Vault
               </div>
             </div>
@@ -562,7 +562,7 @@
           </div>
           <div class="mx-auto w-[224px] rounded-t-[28px] bg-[#0B0C10] p-1.5 pb-0 shadow-lg border-t border-x border-[#272732]">
             <div class="relative w-full h-[265px] rounded-t-[22px] overflow-hidden bg-[#090A0F]">
-              <img src="./screen_videos.jpg" alt="CapySafe Large Videos" class="w-full h-full object-cover object-top block" />
+              <img data-screen="videos" src="./screen_videos.jpg?v=3" alt="CapySafe Large Videos" class="w-full h-full object-cover object-top block" />
 
               <div id="shrinkTapDot" class="hidden absolute left-[34%] top-[44%] w-9 h-9 -ml-4 -mt-4 rounded-full border-2 border-[#F43F5E] bg-[#F43F5E]/25 z-30 pointer-events-none"></div>
 
@@ -580,9 +580,9 @@
                 </div>
               </div>
 
-              <div id="shrinkDoneToast" class="absolute top-2.5 inset-x-2 z-30 rounded-xl bg-[#059669] text-white px-2.5 py-2 shadow-xl flex items-center justify-between text-[10px] font-bold transition-all duration-500 -translate-y-12 opacity-0">
-                <span>✓ Saved 1.46 GB (-79%)</span>
-                <span class="bg-white/20 px-1.5 py-0.5 rounded-md">HDR Kept</span>
+              <div id="shrinkDoneToast" class="absolute top-2.5 inset-x-2 z-30 rounded-xl bg-[#059669] text-white px-2.5 py-2 shadow-xl flex items-center justify-between gap-1.5 text-[10px] font-bold transition-all duration-500 -translate-y-12 opacity-0">
+                <span data-i18n="shrinkAnimSaved">✓ Saved 1.46 GB (-79%)</span>
+                <span data-i18n="shrinkAnimHdr" class="bg-white/20 px-1.5 py-0.5 rounded-md shrink-0">HDR Kept</span>
               </div>
             </div>
           </div>
@@ -598,7 +598,7 @@
     <div class="max-w-4xl mx-auto">
       <div class="w-28 h-28 mx-auto mb-6 rounded-[32px] bg-[#F4F5F7] border border-[#ECEEF2] shadow-md flex items-center justify-center relative p-3 anim-float-bob">
         <img src="./capy_vault_180.png" alt="CapySafe Guard Mascot" class="w-full h-full object-contain" />
-        <span class="absolute -bottom-2.5 px-3 py-0.5 rounded-full bg-white border border-[#ECEEF2] shadow text-xs font-bold text-[#059669]">
+        <span data-i18n="floatZeroCloud" class="absolute -bottom-2.5 px-3 py-0.5 rounded-full bg-white border border-[#ECEEF2] shadow text-xs font-bold text-[#059669]">
           0% Cloud
         </span>
       </div>
@@ -636,7 +636,7 @@
       <div class="flex flex-wrap justify-center gap-3">
         <a href="https://apps.apple.com/app/id6844275480" target="_blank" rel="noopener"
            class="inline-flex items-center gap-2 px-6 py-3 rounded-full brand-bg-gradient text-white text-xs sm:text-sm font-semibold shadow-md shadow-[#F43F5E]/20 hover:opacity-95 transition">
-           Download CapySafe Free
+          <span></span> <span data-i18n="heroCtaPrimary">Download CapySafe Free</span>
         </a>
         <a href="./privacy.html" target="_blank" rel="noopener"
            class="inline-flex items-center px-6 py-3 rounded-full bg-[#F4F5F7] text-[#0D0D0F] text-xs sm:text-sm font-semibold hover:bg-[#E5E7EB] transition">
@@ -666,8 +666,8 @@
             <img src="./capy_clean_180.png" alt="Month Review" class="w-9 h-9 rounded-xl bg-[#FDF2F8] p-1 object-contain" />
             <div class="text-sm font-bold text-[#0D0D0F]"><span data-i18n="orgF1Title">Organize by Month &amp; Year</span></div>
           </div>
-          <p class="text-xs text-[#6B7280] leading-relaxed">
-            Switch between <strong>Filmstrip</strong>, <strong>Swipe</strong>, and <strong>Grid</strong> modes to review one month at a time—keep, trash, or send straight to your Vault in one tap.
+          <p data-i18n="orgF1Desc" class="text-xs text-[#6B7280] leading-relaxed">
+            Switch between Filmstrip, Swipe, and Grid modes to review one month at a time—keep, trash, or send straight to your Vault in one tap.
           </p>
         </div>
 
@@ -676,8 +676,8 @@
             <img src="./capy_detective_180.png" alt="Smart Sorter" class="w-9 h-9 rounded-xl bg-[#F0F9FF] p-1 object-contain" />
             <div class="text-sm font-bold text-[#0D0D0F]"><span data-i18n="orgF2Title">6-Category Smart Sorter</span></div>
           </div>
-          <p class="text-xs text-[#6B7280] leading-relaxed">
-            Separates <strong>IDs &amp; Passports</strong>, <strong>Receipts</strong>, <strong>Notes</strong>, and <strong>Important Docs</strong> from old screenshots so you never delete something vital.
+          <p data-i18n="orgF2Desc" class="text-xs text-[#6B7280] leading-relaxed">
+            Separates IDs &amp; Passports, Receipts, Notes, and Important Docs from old screenshots so you never delete something vital.
           </p>
         </div>
 
@@ -686,7 +686,7 @@
             <img src="./capy_zen_180.png" alt="Best Shot Picker" class="w-9 h-9 rounded-xl bg-[#F5F3FF] p-1 object-contain" />
             <div class="text-sm font-bold text-[#0D0D0F]"><span data-i18n="orgF3Title">Best-Shot Portrait Picker</span></div>
           </div>
-          <p class="text-xs text-[#6B7280] leading-relaxed">
+          <p data-i18n="orgF3Desc" class="text-xs text-[#6B7280] leading-relaxed">
             Groups near-identical bursts of people by year and highlights the sharpest, eyes-open winner—making it effortless to drop the 9 blurry duplicates.
           </p>
         </div>
@@ -701,8 +701,8 @@
               <div class="w-14 h-3.5 rounded-full bg-black"></div>
               <span>5G</span>
             </div>
-            <img src="./screen_similar.jpg" alt="CapySafe Similar Shots" class="w-full block" />
-            <div class="absolute bottom-3 inset-x-2.5 rounded-full brand-bg-gradient text-white text-[10px] font-bold py-1.5 px-2.5 shadow-lg anim-badge-pulse">
+            <img data-screen="similar" src="./screen_similar.jpg?v=3" alt="CapySafe Similar Shots" class="w-full block" />
+            <div data-i18n="badgeBestShot" class="absolute bottom-3 inset-x-2.5 rounded-full brand-bg-gradient text-white text-[10px] font-bold py-1.5 px-2.5 shadow-lg anim-badge-pulse">
               ★ Best Shot Picked · Eyes Open
             </div>
           </div>
@@ -716,10 +716,10 @@
               <div class="w-16 h-4 rounded-full bg-black"></div>
               <span>92%</span>
             </div>
-            <img src="./screen_cleared.jpg" alt="CapySafe Cleanup Summary" class="w-full block" />
-            <div class="absolute bottom-3.5 inset-x-3 rounded-2xl bg-[#059669]/95 backdrop-blur text-white text-xs font-bold py-2 px-3 shadow-xl anim-emerald-pulse flex items-center justify-between">
-              <span>✓ Space Reclaimed</span>
-              <span class="tabular-nums">3.42 GB</span>
+            <img data-screen="cleared" src="./screen_cleared.jpg?v=3" alt="CapySafe Cleanup Summary" class="w-full block" />
+            <div class="absolute bottom-3.5 inset-x-3 rounded-2xl bg-[#059669]/95 backdrop-blur text-white text-xs font-bold py-2 px-3 shadow-xl anim-emerald-pulse flex items-center justify-between gap-2">
+              <span data-i18n="badgeReclaimed">✓ Space Reclaimed</span>
+              <span class="tabular-nums shrink-0">3.42 GB</span>
             </div>
           </div>
         </div>
@@ -733,13 +733,13 @@
               <span>5G</span>
             </div>
             <div class="relative">
-              <img src="./screen_home.jpg" alt="CapySafe Dashboard" class="w-full block" />
+              <img data-screen="home" src="./screen_home.jpg?v=3" alt="CapySafe Dashboard" class="w-full block" />
               <div class="absolute top-0 inset-x-0 h-[30px] bg-[#090A0F] px-2.5 flex items-center justify-between">
                 <div class="flex items-center gap-1.5">
                   <img src="./icon.png?v=2" alt="CapySafe" class="w-4 h-4 rounded-[4px] object-cover" />
                   <span class="text-white font-bold text-[11px]">CapySafe</span>
                 </div>
-                <span class="text-[8px] font-semibold text-[#34D399]">● Offline</span>
+                <span data-i18n="onDeviceShort" class="text-[8px] font-semibold text-[#34D399]">● On-Device</span>
               </div>
             </div>
           </div>
@@ -757,9 +757,9 @@
             <span data-i18n="shrinkDesc">Compress huge 4K clips right on your iPhone chip with 1-tap replace original—preserving HDR brightness, original date, GPS, Favorites, and custom Apple Photos albums.</span>
           </p>
           <div class="flex flex-wrap gap-2 text-xs font-semibold text-[#0D0D0F]">
-            <span class="px-3 py-1.5 rounded-full bg-white border border-[#ECEEF2]">✓ 1-Tap Replace Original</span>
-            <span class="px-3 py-1.5 rounded-full bg-white border border-[#ECEEF2]">✓ Keeps HDR &amp; Albums</span>
-            <span class="px-3 py-1.5 rounded-full bg-white border border-[#ECEEF2]">✓ 30-Day Recently Deleted Safety</span>
+            <span data-i18n="shrinkPill1" class="px-3 py-1.5 rounded-full bg-white border border-[#ECEEF2]">✓ 1-Tap Replace Original</span>
+            <span data-i18n="shrinkPill2" class="px-3 py-1.5 rounded-full bg-white border border-[#ECEEF2]">✓ Keeps HDR &amp; Albums</span>
+            <span data-i18n="shrinkPill3" class="px-3 py-1.5 rounded-full bg-white border border-[#ECEEF2]">✓ 30-Day Recently Deleted Safety</span>
           </div>
         </div>
 
@@ -836,7 +836,7 @@
   <section id="faq" class="px-5 py-12">
     <div class="max-w-3xl mx-auto">
       <div class="text-center mb-8">
-        <div class="text-xs font-semibold text-[#059669] mb-2">FAQ</div>
+        <div data-i18n="faqEyebrow" class="text-xs font-semibold text-[#059669] mb-2">FAQ</div>
         <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-[#0D0D0F]">
           <span data-i18n="faqTitle">Frequently Asked Questions</span>
         </h2>
@@ -852,7 +852,7 @@
     <div class="max-w-5xl mx-auto rounded-[32px] bg-[#F4F5F7] p-6 sm:p-8 border border-[#ECEEF2] space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-2">
         <div>
-          <div class="text-lg font-bold text-[#0D0D0F]">Download CapySafe</div>
+          <div data-i18n="footerDownloadTitle" class="text-lg font-bold text-[#0D0D0F]">Download CapySafe</div>
           <div class="text-xs sm:text-sm text-[#6B7280]"><span data-i18n="footerDownloadSub">Offline Face ID Private Vault + Built-In Photo Tools • Currently Free • iOS 17+</span></div>
         </div>
         <a href="https://apps.apple.com/app/id6844275480" target="_blank" rel="noopener"
@@ -873,22 +873,22 @@
         </div>
 
         <div class="md:col-span-3 space-y-2.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-[#9CA3AF]">Product</div>
+          <div data-i18n="footerProductHdr" class="text-xs font-bold uppercase tracking-wider text-[#9CA3AF]">Product</div>
           <div class="flex flex-col gap-2 text-xs sm:text-sm font-medium text-[#0D0D0F]">
-            <a href="#features" class="hover:text-[#F43F5E] transition">Private Vault ↗</a>
-            <a href="#organize" class="hover:text-[#F43F5E] transition">Photo Organization ↗</a>
-            <a href="#shrinker" class="hover:text-[#F43F5E] transition">4K Video Shrinker ↗</a>
-            <a href="#privacy" class="hover:text-[#F43F5E] transition">Offline Security ↗</a>
-            <a href="#faq" class="hover:text-[#F43F5E] transition">FAQ ↗</a>
+            <a href="#features" data-i18n="navVault" class="hover:text-[#F43F5E] transition">Private Vault</a>
+            <a href="#organize" data-i18n="navOrganize" class="hover:text-[#F43F5E] transition">Organize</a>
+            <a href="#shrinker" data-i18n="navShrinker" class="hover:text-[#F43F5E] transition">4K Shrinker</a>
+            <a href="#privacy" data-i18n="navSecurity" class="hover:text-[#F43F5E] transition">Security</a>
+            <a href="#faq" data-i18n="navFaq" class="hover:text-[#F43F5E] transition">FAQ</a>
           </div>
         </div>
 
         <div class="md:col-span-3 space-y-2.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-[#9CA3AF]">Links</div>
+          <div data-i18n="footerLinksHdr" class="text-xs font-bold uppercase tracking-wider text-[#9CA3AF]">Links</div>
           <div class="flex flex-col gap-2 text-xs sm:text-sm font-medium text-[#0D0D0F]">
             <a href="https://apps.apple.com/app/id6844275480" target="_blank" rel="noopener" class="hover:text-[#F43F5E] transition">App Store ↗</a>
-            <a href="./privacy.html" target="_blank" rel="noopener" class="hover:text-[#F43F5E] transition">Privacy Policy ↗</a>
-            <a href="./support.html" target="_blank" rel="noopener" class="hover:text-[#F43F5E] transition">Help &amp; Support ↗</a>
+            <a href="./privacy.html" data-i18n="footerPrivacy" target="_blank" rel="noopener" class="hover:text-[#F43F5E] transition">Privacy Policy ↗</a>
+            <a href="./support.html" data-i18n="footerSupport" target="_blank" rel="noopener" class="hover:text-[#F43F5E] transition">Help &amp; Support ↗</a>
           </div>
         </div>
       </div>
@@ -896,8 +896,8 @@
       <div class="flex flex-col sm:flex-row items-center justify-between gap-2 px-2 text-xs text-[#6B7280]">
         <div>© 2026 CapySafe. All Rights Reserved.</div>
         <div class="flex items-center gap-2">
-          <span class="px-2.5 py-1 rounded-full bg-white border border-[#ECEEF2] font-semibold text-[#059669]">● 100% Offline</span>
-          <span class="px-2.5 py-1 rounded-full bg-white border border-[#ECEEF2] font-semibold text-[#0D0D0F]">Zero Cloud</span>
+          <span class="px-2.5 py-1 rounded-full bg-white border border-[#ECEEF2] font-semibold text-[#059669]">● <span data-i18n="navOffline">100% Offline</span></span>
+          <span data-i18n="floatZeroCloud" class="px-2.5 py-1 rounded-full bg-white border border-[#ECEEF2] font-semibold text-[#0D0D0F]">0% Cloud</span>
           <span class="px-2.5 py-1 rounded-full bg-white border border-[#ECEEF2] font-semibold text-[#0D0D0F]">iOS 17+</span>
         </div>
       </div>
@@ -1033,6 +1033,7 @@
     }
 
     /* 4. ANIMATED DEMO 3 — BONUS 4K VIDEO SHRINKER */
+    let shrinkTickTimer = null;
     function runShrinkLoop() {
       const tap = document.getElementById('shrinkTapDot');
       const overlay = document.getElementById('shrinkOverlay');
@@ -1043,13 +1044,14 @@
       const statusLbl = document.getElementById('shrinkStatusLabel');
       const toast = document.getElementById('shrinkDoneToast');
 
+      if (shrinkTickTimer) { clearInterval(shrinkTickTimer); shrinkTickTimer = null; }
       toast.classList.add('-translate-y-12', 'opacity-0');
       overlay.classList.add('translate-y-2', 'opacity-0');
       bar.style.width = '0%';
       pct.textContent = '0%';
       sizeLbl.textContent = '1.84 GB → …';
-      etaLbl.textContent = '~14s left';
-      statusLbl.textContent = 'Shrinking IMG_2425.MOV…';
+      etaLbl.textContent = (t('shrinkAnimLeftFmt') || '~{sec}s left').replace('{sec}', '14');
+      statusLbl.textContent = t('shrinkAnimActive') || 'Shrinking IMG_2425.MOV…';
 
       setTimeout(() => {
         tap.classList.remove('hidden', 'tap-ripple');
@@ -1061,16 +1063,17 @@
         tap.classList.add('hidden');
         overlay.classList.remove('translate-y-2', 'opacity-0');
         let p = 0;
-        const tick = setInterval(() => {
+        shrinkTickTimer = setInterval(() => {
           p += 4;
           if (p >= 100) {
             p = 100;
-            clearInterval(tick);
+            clearInterval(shrinkTickTimer);
+            shrinkTickTimer = null;
             bar.style.width = '100%';
             pct.textContent = '100%';
-            statusLbl.textContent = '✓ Slim HEVC Copy Ready';
+            statusLbl.textContent = t('shrinkAnimReady') || '✓ Slim HEVC Copy Ready';
             sizeLbl.textContent = '1.84 GB → 380 MB';
-            etaLbl.textContent = 'Done!';
+            etaLbl.textContent = t('shrinkAnimDone') || 'Done!';
             toast.classList.remove('-translate-y-12', 'opacity-0');
           } else {
             bar.style.width = p + '%';
@@ -1078,7 +1081,7 @@
             const rem = Math.max(1, Math.round(14 * (1 - p / 100)));
             const curMB = Math.round(1840 - (1460 * (p / 100)));
             sizeLbl.textContent = curMB >= 1000 ? `1.84 GB → ${(curMB/1000).toFixed(2)} GB` : `1.84 GB → ${curMB} MB`;
-            etaLbl.textContent = `~${rem}s left`;
+            etaLbl.textContent = (t('shrinkAnimLeftFmt') || '~{sec}s left').replace('{sec}', String(rem));
           }
         }, 95);
       }, 950);
@@ -1117,8 +1120,8 @@
       document.getElementById('origReadout').textContent = fmtMB(origMB);
       document.getElementById('newReadout').textContent = fmtMB(newMB);
       document.getElementById('savedReadout').textContent = fmtMB(savedMB);
-      document.getElementById('pctReadout').textContent = `✓ ~${pct}% smaller`;
-      document.getElementById('etaReadout').textContent = `Est. encode: ${etaStr} offline`;
+      document.getElementById('pctReadout').textContent = (t('calcSmallerFmt') || '✓ ~{pct}% smaller').replace('{pct}', String(pct));
+      document.getElementById('etaReadout').textContent = (t('calcEtaFmt') || 'Est. encode: {eta} offline').replace('{eta}', etaStr);
       document.getElementById('barFill').style.width = `${Math.max(8, Math.round(keepRatio * 100))}%`;
     }
 
@@ -1214,6 +1217,18 @@
       }
     }
 
+    function updateLocalizedScreens(code) {
+      const suffix = (code === "en") ? "" : ("_" + code);
+      document.querySelectorAll("img[data-screen]").forEach(img => {
+        const key = img.getAttribute("data-screen");
+        if (!key) return;
+        const nextSrc = `./screen_${key}${suffix}.jpg?v=3`;
+        if (img.getAttribute("src") !== nextSrc) {
+          img.setAttribute("src", nextSrc);
+        }
+      });
+    }
+
     function setLanguage(code, persist) {
       if (!window.CAPYSAFE_I18N || !window.CAPYSAFE_I18N[code]) code = "en";
       currentLang = code;
@@ -1231,12 +1246,27 @@
         if (val) el.textContent = val;
       });
 
+      updateLocalizedScreens(code);
+
       const dictFaqs = (window.CAPYSAFE_I18N[code] && window.CAPYSAFE_I18N[code].faqs) || window.CAPYSAFE_I18N.en.faqs;
       FAQS.length = 0;
       dictFaqs.forEach(item => FAQS.push(item));
       renderFaqs();
       populateLangControls();
       applyVaultDecisionFrame();
+      updateCalc();
+
+      const statusLbl = document.getElementById("shrinkStatusLabel");
+      const pctLbl = document.getElementById("shrinkPctLabel");
+      const etaLbl = document.getElementById("shrinkEtaLabel");
+      if (statusLbl && pctLbl) {
+        if (pctLbl.textContent === "100%") {
+          statusLbl.textContent = t("shrinkAnimReady") || statusLbl.textContent;
+          if (etaLbl) etaLbl.textContent = t("shrinkAnimDone") || etaLbl.textContent;
+        } else {
+          statusLbl.textContent = t("shrinkAnimActive") || statusLbl.textContent;
+        }
+      }
     }
 
     // Start Vault loop ONLY when #features scrolls into view, so first frame is ALWAYS "Keep Both / Remove Original"
