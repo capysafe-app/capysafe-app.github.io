@@ -82,14 +82,14 @@
     <div class="header-box">
       <span class="badge">ZERO DATA COLLECTION • 100% ON-DEVICE</span>
       <h1>Privacy Policy</h1>
-      <p class="updated">Effective Date: December 6, 2026</p>
+      <p class="updated">Effective Date: December 6, 2026 • Last Updated: December 16, 2026</p>
     </div>
 
     <div class="section">
       <h2>1. Our Core Privacy Promise</h2>
       <p>
         <strong>CapySafe collects, stores, transmits, or sells zero personal data.</strong>
-        We do not operate external cloud servers, we do not require user accounts or sign-ups, and our app contains zero third-party analytics SDKs, advertising networks, or tracking technologies.
+        We do not operate cloud storage or media servers, we do not require user accounts or sign-ups, and our app contains zero third-party analytics SDKs, advertising networks, or tracking technologies. (Our only external network endpoint is an optional, user-initiated anonymous feedback relay if you choose to send us a message, described in Section 6.)
       </p>
     </div>
 
@@ -105,12 +105,12 @@
     </div>
 
     <div class="section">
-      <h2>3. Face ID &amp; Private Local Vault</h2>
+      <h2>3. Face ID, Pattern Lock &amp; Private Local Vault</h2>
       <ul>
         <li><strong>Biometric Authentication:</strong> Unlocking the Private Vault uses Apple's official <code>LocalAuthentication</code> framework (Face ID). CapySafe never accesses, reads, or stores raw biometric or facial data—authentication is handled entirely by your iPhone's Secure Enclave.</li>
-        <li><strong>Local Sandboxed Storage:</strong> Files hidden inside CapySafe's Private Vault are stored strictly inside the app's encrypted, file-protected local sandbox on your iPhone (with iOS Complete File Protection). By default they are excluded from iCloud and computer backups, so no copy exists anywhere else; please restore hidden items back to Apple Photos before uninstalling CapySafe or switching phones.</li>
+        <li><strong>Local Sandboxed Storage:</strong> Files hidden inside CapySafe's Private Vault are stored strictly inside the app's encrypted, file-protected local sandbox on your iPhone (with iOS Complete File Protection). By default they are excluded from iCloud and computer backups, so no copy exists anywhere else; unless you turn on iPhone Backups below, please restore hidden items back to Apple Photos before uninstalling CapySafe or switching phones.</li>
         <li><strong>Optional iPhone Backups:</strong> If you turn on "Include Vault in iPhone Backups," your Vault is included in your iPhone's own encrypted iCloud or computer backup (managed by Apple under your Apple Account) so it can move to a new iPhone. CapySafe never receives, sees, or uploads these files, and you can turn this off at any time.</li>
-        <li><strong>Memory Backup Question:</strong> If you set a personal recovery answer, only a one-way cryptographic SHA-256 hash is saved locally on your device.</li>
+        <li><strong>3×3 Pattern Lock, Security Question &amp; Offline Recovery Key:</strong> If you configure a 3×3 Pattern Lock, a personal or custom Security Question, or generate an Offline Emergency Recovery Key, only one-way cryptographic SHA-256 hashes are saved locally on your device. If you tap "Save to Files" to export your recovery key, a plain-text file is saved strictly to the location you choose in Apple's Files app—CapySafe never transmits or stores a copy of your pattern, answer, or recovery key on any server.</li>
       </ul>
     </div>
 

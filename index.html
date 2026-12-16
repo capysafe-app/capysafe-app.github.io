@@ -50,7 +50,7 @@
         "name": "How does CapySafe keep my private photos safe?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Photos and videos hidden in CapySafe are saved as local files inside CapySafe's sandbox on your iPhone, encrypted by iOS Complete File Protection, excluded from iCloud backups, and opened only with Face ID. Nothing is ever uploaded to any server."
+          "text": "Photos and videos hidden in CapySafe are saved as local files inside CapySafe's sandbox on your iPhone, encrypted by iOS Complete File Protection, excluded from iCloud backups by default (with an optional iPhone Backup toggle), and opened only with Face ID or your 3×3 Pattern Lock. Nothing is ever uploaded to any CapySafe server."
         }
       },
       {
@@ -66,14 +66,14 @@
         "name": "What happens if I uninstall CapySafe or switch iPhones?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Your vault will not transfer automatically to a new iPhone because CapySafe has zero cloud servers and excludes Vault files from iCloud backups. Always open your Vault folders and tap Restore to send photos back to Apple Photos before switching phones or deleting CapySafe."
+          "text": "By default, your vault will not transfer automatically to a new iPhone because CapySafe has zero cloud servers and excludes Vault files from iCloud backups unless you turn on 'Include Vault in iPhone Backups.' Before switching phones or deleting CapySafe, either restore your photos back to Apple Photos or enable iPhone Backups inside the Vault."
         }
       }
     ]
   }
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="./i18n.js"></script>
+  <script src="./i18n.js?v=4"></script>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", sans-serif;
@@ -510,7 +510,7 @@
             </div>
 
             <div class="rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] px-4 py-3 text-xs text-[#78350F] leading-relaxed">
-              <strong data-i18n="switchNoteBold" class="font-semibold text-[#92400E]">Your vault won't transfer automatically to a new iPhone.</strong> <span data-i18n="switchNoteRest">Before switching phones or deleting CapySafe, restore any photos you want to keep to Apple Photos.</span>
+              <strong data-i18n="switchNoteBold" class="font-semibold text-[#92400E]">By default, your vault won't transfer automatically to a new iPhone.</strong> <span data-i18n="switchNoteRest">Before switching phones or deleting CapySafe, restore any photos you want to keep to Apple Photos (or turn on "Include Vault in iPhone Backups" inside the Vault).</span>
             </div>
           </div>
         </div>
@@ -622,7 +622,7 @@
         <div class="rounded-2xl bg-[#F7F8FA] border border-[#ECEEF2] p-5">
           <div class="text-sm font-bold text-[#0D0D0F] mb-1"><span data-i18n="privP2Title">🛡 iOS File Encryption</span></div>
           <p class="text-xs text-[#6B7280] leading-relaxed">
-            <span data-i18n="privP2Desc">Stored strictly inside CapySafe's local sandbox with iOS Complete File Protection and excluded from iCloud backups.</span>
+            <span data-i18n="privP2Desc">Stored strictly inside CapySafe's local sandbox with iOS Complete File Protection and excluded from iCloud backups by default (with an optional iPhone Backup toggle).</span>
           </p>
         </div>
         <div class="rounded-2xl bg-[#F7F8FA] border border-[#ECEEF2] p-5">
@@ -1129,7 +1129,7 @@
     const FAQS = [
       {
         q: "How does CapySafe keep my private photos safe?",
-        a: "Photos and videos hidden in CapySafe are saved as local files inside CapySafe's sandbox on your iPhone, encrypted by iOS Complete File Protection, excluded from iCloud backups, and opened only with Face ID. Nothing is ever uploaded to any server."
+        a: "Photos and videos hidden in CapySafe are saved as local files inside CapySafe's sandbox on your iPhone, encrypted by iOS Complete File Protection, excluded from iCloud backups by default (with an optional iPhone Backup toggle), and opened only with Face ID or your 3×3 Pattern Lock. Nothing is ever uploaded to any CapySafe server."
       },
       {
         q: "Can I move 1,000+ photos into the Vault at once?",
@@ -1137,7 +1137,7 @@
       },
       {
         q: "What happens if I uninstall CapySafe or switch iPhones?",
-        a: "Because CapySafe has zero cloud servers and excludes Vault files from iCloud backups for maximum privacy, your hidden files live strictly on your iPhone. Always open your Vault folders and tap Restore to send them back to Apple Photos before uninstalling."
+        a: "By default, your vault will not transfer automatically to a new iPhone because CapySafe has zero cloud servers and excludes Vault files from iCloud backups unless you turn on 'Include Vault in iPhone Backups.' Before switching phones or deleting CapySafe, either restore your photos back to Apple Photos or enable iPhone Backups inside the Vault."
       },
       {
         q: "Does CapySafe also clean photos and shrink videos?",
